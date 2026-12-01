@@ -206,9 +206,7 @@ img {
   color: var(--text-main);
 }
 
-/* =========================================================
-   BUTTONS
-   ========================================================= */
+/* BUTTONS */
 .btn-figma {
   display: inline-flex;
   align-items: center;
@@ -237,9 +235,7 @@ img {
   height: 16px;
 }
 
-/* =========================================================
-   01_HOME — HERO (600px, real photo + bottom fade to #EAD9D2)
-   ========================================================= */
+/* 01_HOME — HERO (600px, real photo + bottom fade to #EAD9D2)*/
 .hero-figma {
   position: relative;
   min-height: 600px;

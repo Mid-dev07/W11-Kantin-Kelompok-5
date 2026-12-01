@@ -1,7 +1,4 @@
 // Konfigurasi Video CanteenQ
-// Isi dengan path file lokal (contoh: "assets/videos/suasana-kantin.mp4")
-// ATAU link YouTube (contoh: "https://www.youtube.com/watch?v=VIDEO_ID" / "https://youtu.be/VIDEO_ID")
-// Biarkan kosong ("") jika video belum tersedia untuk menampilkan placeholder.
 const VIDEO_CONFIG = {
   suasana: {
     src: "",
@@ -21,16 +18,14 @@ const VIDEO_CONFIG = {
 };
 
 // Data 12 Stan & Menu CanteenQ (Kantin Politeknik Negeri Jember)
-// Urutan 1:1 sesuai Prototype Figma: Kantin 1 - Kantin 11, lalu Kantin DWP Polije
-// Seluruh foto menu diambil 1:1 dari repo GitHub Assets/Menu Kantin
 
 const STALLS = [
   {
     slug: "k1",
     name: "Kantin 1",
     photo: "assets/stan-k1-home.webp",
-    subtitle: "Masakan rumahan",
-    description: "Pilihan nasi dan lauk rumahan untuk makan siang. Tanyakan ketersediaan menu langsung kepada penjual.",
+    subtitle: "Nasi lalapan, soto babat, dan mie kuah",
+    description: "Menyediakan nasi lalapan wader dan lele krispi, nasi soto babat, nasi kotak ayam bakar, serta mie instan kuah. Tersedia juga es teh, es jeruk, kopi, dan wedang jahe.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -55,8 +50,8 @@ const STALLS = [
     slug: "k2",
     name: "Kantin 2",
     photo: "assets/stan-k2.webp",
-    subtitle: "Mi dan bakso",
-    description: "Mi, bakso, dan tumisan dimasak setelah dipesan langsung di stan. Sampaikan pilihan sambal saat membeli.",
+    subtitle: "Nasi rawon, nasi kuning, dan mie ayam",
+    description: "Menjual nasi rawon, nasi kuning ayam bali, nasi kotak nasi kuning, nasi daun jeruk ayam krispi, serta mie ayam solo. Pilihan minuman tersedia dingin maupun hangat.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -81,8 +76,8 @@ const STALLS = [
     slug: "k3",
     name: "Kantin 3",
     photo: "assets/stan-k3.webp",
-    subtitle: "Ayam dan minuman segar",
-    description: "Menu ayam, nasi, dan minuman segar untuk jeda kuliah. Pilih tingkat pedas saat memesan langsung kepada penjual.",
+    subtitle: "Nasi sayur rumahan, pecel, dan soto",
+    description: "Pilihan masakan rumahan seperti nasi sayur tumis, nasi lodeh, dan nasi pecel dengan lauk telur atau tongkol, ditambah soto ayam serta aneka minuman hangat dan dingin.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -107,8 +102,8 @@ const STALLS = [
     slug: "k4",
     name: "Kantin 4",
     photo: "assets/stan-k4.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Tahu tek dan nasi lalapan",
+    description: "Stan ini menyediakan nasi dan lontong tahu tek, nasi lalapan ayam goreng sambal ijo, nasi omelet telur, serta nasi sosis bakar. Minuman hangat dan dingin juga tersedia langsung di stan.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -133,8 +128,8 @@ const STALLS = [
     slug: "k5",
     name: "Kantin 5",
     photo: "assets/stan-k5.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Cui mie dan nasi lalapan",
+    description: "Tersedia cui mie ayam dan cui mie pedas, nasi ayam goreng kremes, nasi lalapan nugget, serta nasi kotak. Bisa dipesan bersama es teh, es jeruk, kopi hitam, atau wedang jahe.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -159,8 +154,8 @@ const STALLS = [
     slug: "k6",
     name: "Kantin 6",
     photo: "assets/stan-k6.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Nasi goreng, bakmie, dan kare ayam",
+    description: "Melayani pesanan nasi goreng biasa dan nasi goreng sosis, nasi kare ayam, bakmie kuah, serta mie instan goreng. Tersedia juga pilihan minuman teh, jeruk, kopi hitam, dan wedang jahe.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -185,8 +180,8 @@ const STALLS = [
     slug: "k7",
     name: "Kantin 7",
     photo: "assets/stan-k7.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Soto daging, bakso, dan nasi lalapan",
+    description: "Menyajikan menu berkuah seperti nasi soto daging dan bakso campur, serta nasi lalapan ayam kalasan, rolade ayam, dan jamur krispi. Dilengkapi pilihan es teh, jeruk, kopi hitam, dan Good Day.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -211,8 +206,8 @@ const STALLS = [
     slug: "k8",
     name: "Kantin 8",
     photo: "assets/stan-k8.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Nasi rempah, empal, dan ayam pandan",
+    description: "Menawarkan nasi putih dan nasi rempah dengan pilihan lauk empal daging atau ayam goreng pandan. Untuk minumannya tersedia teh dan jeruk, baik hangat maupun es.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -235,8 +230,8 @@ const STALLS = [
     slug: "k9",
     name: "Kantin 9",
     photo: "assets/stan-k9.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Gado-gado, lalapan 4T, dan cilok",
+    description: "Pilihan makanannya meliputi nasi lalapan 4T (telur, tahu, tempe, terong), gado-gado, mie instan, nasi putih, dan cilok campur. Tersedia pula teh, jeruk, serta kopi hitam.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -261,8 +256,8 @@ const STALLS = [
     slug: "k10",
     name: "Kantin 10",
     photo: "assets/stan-k10.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Aneka sosis, tahu gejrot, dan corndog",
+    description: "Stan jajanan dengan pilihan paket aneka sosis, tahu gejrot, chikuro, sempol, hingga corndog mozzarella aneka rasa. Tanyakan varian rasa dan saus yang tersedia saat memesan di stan.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -284,8 +279,8 @@ const STALLS = [
     slug: "k11",
     name: "Kantin 11",
     photo: "assets/stan-k11.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Jajanan ringan dan camilan",
+    description: "Menjual camilan seperti tahu kocek, tela-tela, cilor, maklor aneka rasa, pentol tahu bakar, serta piscok. Sampaikan pilihan bumbu atau tingkat pedas langsung saat membeli.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
@@ -306,8 +301,8 @@ const STALLS = [
     slug: "dwp",
     name: "Kantin DWP Polije",
     photo: "assets/stan-dwp.webp",
-    subtitle: "Informasi belum tersedia",
-    description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
+    subtitle: "Jus buah dan minuman dingin",
+    description: "Kantin Dharma Wanita Polije yang menyediakan aneka jus buah dan jus mix dua varian, serta minuman dingin seperti es kopi susu gula aren, matcha latte, dan es cokelat. Tanyakan stok buah langsung di stan.",
     hours: [
       { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }

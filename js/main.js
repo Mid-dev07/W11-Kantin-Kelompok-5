@@ -268,7 +268,7 @@ function initMenuStanPage() {
   function renderStall(idx) {
     currentIndex = idx;
     const stall = STALLS[idx];
-    document.title = `${stall.name} — Menu & Stan — CanteenQ`;
+    document.title = `Menu ${stall.name} - CanteenQ`;
     window.history.replaceState({}, "", `${window.location.pathname}?stan=${stall.slug}`);
 
     photoImg.src = stall.photo;
