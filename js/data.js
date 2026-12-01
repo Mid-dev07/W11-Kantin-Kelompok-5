@@ -32,7 +32,7 @@ const STALLS = [
     subtitle: "Masakan rumahan",
     description: "Pilihan nasi dan lauk rumahan untuk makan siang. Tanyakan ketersediaan menu langsung kepada penjual.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto dan data menu berikut masih contoh dan belum diverifikasi.",
@@ -58,7 +58,7 @@ const STALLS = [
     subtitle: "Mi dan bakso",
     description: "Mi, bakso, dan tumisan dimasak setelah dipesan langsung di stan. Sampaikan pilihan sambal saat membeli.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto dan data menu berikut masih contoh dan belum diverifikasi.",
@@ -84,7 +84,7 @@ const STALLS = [
     subtitle: "Ayam dan minuman segar",
     description: "Menu ayam, nasi, dan minuman segar untuk jeda kuliah. Pilih tingkat pedas saat memesan langsung kepada penjual.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto dan data menu berikut masih contoh dan belum diverifikasi.",
@@ -110,7 +110,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Pilihan makanan dan minuman Kantin 4 beserta harganya.",
@@ -136,7 +136,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -162,7 +162,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -188,7 +188,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -214,7 +214,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -238,7 +238,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -264,7 +264,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -287,7 +287,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
@@ -309,7 +309,7 @@ const STALLS = [
     subtitle: "Informasi belum tersedia",
     description: "Profil stan, menu, dan jam operasional akan dilengkapi setelah informasi pengelola terverifikasi.",
     hours: [
-      { day: "Senin–Jumat", time: "07.30–16.00" },
+      { day: "Senin–Jumat", time: "08.00-16.30" },
       { day: "Sabtu–Minggu", time: "Tutup" }
     ],
     note: "Foto stan tersedia. Menu, harga, dan jam operasional belum diberikan untuk diverifikasi. Kartu berikut hanya contoh tampilan.",
