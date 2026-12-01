@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami — CanteenQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand-logo" aria-label="CanteenQ Home">
+        <img src="assets/logo-canteenq.webp" alt="Logo CanteenQ" width="200" height="37" />
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li class="nav-dropdown" id="panduanDropdown">
+          <button type="button" class="nav-link" id="panduanBtn">
+            Panduan Kantin
+            <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="panduan-transaksi.html" class="dropdown-item">Panduan Transaksi</a>
+            <a href="panduan-ulasan.html" class="dropdown-item">Panduan Ulasan</a>
+          </div>
+        </li>
+        <li><a href="menu-stan.html?stan=k1" class="nav-link">Menu &amp; Stan</a></li>
+        <li><a href="kontak.html" class="nav-link">Kontak &amp; Bantuan</a></li>
+        <li><a href="tentang-kami.html" class="nav-link active">Tentang Kami</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <h1 class="page-title-xl">Tentang Kami</h1>
+      <h2 class="tentang-sub-teal">Kantin Polije</h2>
+      <p class="page-subtitle">
+        KANTIN Polije adalah konsep situs informasi kantin untuk tugas kuliah workshop, bagi mahasiswa, dosen, dan staf. Temukan menu, harga, jam operasional, serta panduan sebelum berkunjung. Pembelian dilakukan langsung di stan, bukan melalui situs ini. Konsep ini bukan layanan atau kebijakan resmi Polije.
+      </p>
+
+      <!-- Visi & Misi -->
+      <section class="grid-2" style="margin-bottom:64px;">
+        <article class="teal-card visi-misi-card">
+          <h2 class="teal-card-title">Visi</h2>
+          <p style="font-size:15px;">
+            Membuat informasi menu dan jam operasional kantin mudah ditemukan agar pengunjung dapat mengenali pilihan sebelum datang.
+          </p>
+        </article>
+        <article class="teal-card visi-misi-card">
+          <h2 class="teal-card-title">Misi</h2>
+          <p style="font-size:15px;">
+            Mengumpulkan informasi menu dan jam operasional; menampilkan panduan pembelian langsung dan ulasan; serta menyediakan kanal kontak yang jelas.
+          </p>
+        </article>
+      </section>
+
+      <!-- Keunggulan -->
+      <section style="margin-bottom:64px;">
+        <h2 class="section-heading teal" style="margin-bottom:24px;">Keunggulan</h2>
+        <div class="grid-3">
+          <article class="teal-card keunggulan-card">
+            <span class="step-badge-circle">1</span>
+            <h3>Menu mudah dibandingkan</h3>
+            <p>Nama menu dan harga dikelompokkan per stan agar kamu lebih mudah membandingkan pilihan.</p>
+          </article>
+          <article class="teal-card keunggulan-card">
+            <span class="step-badge-circle">2</span>
+            <h3>Panduan sebelum datang</h3>
+            <p>Kenali langkah pembelian langsung di stan dan cara menyampaikan ulasan setelah mencoba menu.</p>
+          </article>
+          <article class="teal-card keunggulan-card">
+            <span class="step-badge-circle">3</span>
+            <h3>Informasi dalam satu tempat</h3>
+            <p>Temukan jam operasional, bantuan, dan informasi lokasi kantin tanpa berpindah-pindah sumber.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Lokasi -->
+      <section>
+        <h2 class="section-heading teal">Lokasi</h2>
+        <div class="lokasi-grid">
+          <div class="map-embed-card">
+            <iframe
+              class="map-embed-frame"
+              title="Lokasi Kantin Politeknik Negeri Jember"
+              src="https://maps.google.com/maps?q=Kantin+Politeknik+Negeri+Jember&amp;ll=-8.1604121,113.7235017&amp;z=18&amp;hl=id&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div>
+            <h3 class="teal-card-title" style="margin-bottom:10px;">Area kantin</h3>
+            <p style="font-size:14px;color:var(--text-muted);">
+              Gambaran area kantin
+            </p>
+            <div class="legend-list">
+              <div class="legend-item">
+                <div class="legend-thumb" aria-hidden="true"></div>
+                <div>
+                  <h4>Area stan</h4>
+                  <p>Area untuk melihat menu dan membeli langsung di stan.</p>
+                </div>
+              </div>
+              <div class="legend-item">
+                <div class="legend-thumb" aria-hidden="true"></div>
+                <div>
+                  <h4>Tempat duduk</h4>
+                  <p>Untuk menikmati makanan setelah membeli di stan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-figma">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-name">CanteenQ</div>
+          <p class="footer-brand-desc">
+            Kenali stan dan pilihan menu kantin kampus.<br />
+            Temukan panduan transaksi langsung dan ulasan pengunjung.<br />
+            Seluruh informasi dalam konsep ini menggunakan data contoh.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+            <a href="#" class="social-circle" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+          </div>
+        </div>
+        <div class="footer-links-col">
+          <h4>Halaman</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu-stan.html?stan=k1">Menu &amp; Stan</a></li>
+            <li><a href="panduan-transaksi.html">Panduan Transaksi</a></li>
+            <li><a href="panduan-ulasan.html">Panduan Ulasan</a></li>
+            <li><a href="kontak.html">Kontak &amp; Bantuan</a></li>
+            <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" />
+        <p class="footer-copy">© CanteenQ. Seluruh hak cipta dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
