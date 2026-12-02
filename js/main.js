@@ -164,6 +164,7 @@ function initHomeCarousel() {
     const stall = STALLS[currentIndex];
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
+    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
     slideLink.href = `menu-stan.html?stan=${stall.slug}`;
 
@@ -273,6 +274,7 @@ function initMenuStanPage() {
 
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
+    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
     subEl.textContent = stall.subtitle;
     descEl.textContent = stall.description;
@@ -282,12 +284,19 @@ function initMenuStanPage() {
       .map((h) => `<li class="hours-row"><span>${h.day}</span><span>${h.time}</span></li>`)
       .join("");
 
-    const isDwp = stall.slug === "dwp";
-    foodLabel.textContent = isDwp ? "Minuman & Jus" : "Makanan";
-    drinkLabel.textContent = isDwp ? "Minuman Lainnya" : "Minuman";
+    const foodGroup = foodGrid.closest(".menu-group");
+    const drinkGroup = drinkGrid.closest(".menu-group");
+    const makananList = Array.isArray(stall.makanan) ? stall.makanan : [];
+    const minumanList = Array.isArray(stall.minuman) ? stall.minuman : [];
 
-    foodGrid.innerHTML = renderCards(stall.makanan, stall.name, isDwp ? "Minuman" : "Makanan");
-    drinkGrid.innerHTML = renderCards(stall.minuman, stall.name, "Minuman");
+    foodLabel.textContent = "Makanan";
+    drinkLabel.textContent = "Minuman";
+
+    if (foodGroup) foodGroup.style.display = makananList.length ? "" : "none";
+    if (drinkGroup) drinkGroup.style.display = minumanList.length ? "" : "none";
+
+    foodGrid.innerHTML = renderCards(makananList, stall.name, "Makanan");
+    drinkGrid.innerHTML = renderCards(minumanList, stall.name, "Minuman");
 
     dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => {
       d.classList.toggle("active", i === idx);
