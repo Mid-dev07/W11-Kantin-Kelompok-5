@@ -1,5 +1,16 @@
-﻿// CanteenQ - Interaksi 1:1 Sesuai Prototype Figma (Desktop & Mobile-First)
+// =====================================================================
+// FILE LOGIKA UTAMA CANTEENQ (js/main.js)
+// =====================================================================
+// File ini mengatur seluruh fitur interaktif di 6 halaman CanteenQ:
+//   1. initNavbar()       -> Menu hamburger (HP) & dropdown Panduan Kantin
+//   2. initVideoSlots()   -> Pemutar video (lokal/YouTube) + smart autoplay
+//   3. attachSwipe()      -> Geser (swipe) foto karusel di layar sentuh HP
+//   4. initHomeCarousel() -> Karusel 12 stan di halaman Home (index.html)
+//   5. initMenuStanPage() -> Detail stan, kartu menu, & pencarian lintas stan
+//   6. initContactForms() -> Validasi per-kolom form Kontak & Bantuan
+// =====================================================================
 
+// Jalankan semua fungsi inisialisasi setelah struktur HTML selesai dimuat
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
   initVideoSlots();
@@ -8,40 +19,48 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForms();
 });
 
-/* 1. Navbar mobile toggle & Dropdown Panduan Kantin */
+/* =====================================================================
+   1. NAVBAR MOBILE & DROPDOWN PANDUAN KANTIN
+   ===================================================================== */
 function initNavbar() {
-  const toggle = document.getElementById("navToggle");
+  const toggleBtn = document.getElementById("navToggle");
   const navLinks = document.getElementById("navLinks");
   const dropdown = document.getElementById("panduanDropdown");
   const dropdownBtn = document.getElementById("panduanBtn");
 
-  if (toggle && navLinks) {
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.addEventListener("click", () => {
+  // Tombol menu hamburger untuk layar HP (<= 820px)
+  if (toggleBtn && navLinks) {
+    toggleBtn.setAttribute("aria-expanded", "false");
+
+    toggleBtn.addEventListener("click", () => {
       const isOpen = navLinks.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(isOpen));
-      toggle.textContent = isOpen ? "✕" : "☰";
+      toggleBtn.setAttribute("aria-expanded", String(isOpen));
+      toggleBtn.textContent = isOpen ? "\u2715" : "\u2630";
     });
 
-    // Tutup menu mobile saat link navigasi diklik
+    // Tutup menu otomatis saat pengguna mengklik salah satu tautan
     navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.textContent = "☰";
+        toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.textContent = "\u2630";
       });
     });
   }
 
+  // Dropdown "Panduan Kantin" (Transaksi & Ulasan)
   if (dropdown && dropdownBtn) {
     dropdownBtn.setAttribute("aria-expanded", "false");
-    dropdownBtn.addEventListener("click", (e) => {
-      e.preventDefault();
+
+    dropdownBtn.addEventListener("click", (event) => {
+      event.preventDefault();
       const isOpen = dropdown.classList.toggle("open");
       dropdownBtn.setAttribute("aria-expanded", String(isOpen));
     });
-    document.addEventListener("click", (e) => {
-      if (!dropdown.contains(e.target)) {
+
+    // Tutup dropdown jika pengguna mengklik area luar dropdown
+    document.addEventListener("click", (event) => {
+      if (!dropdown.contains(event.target)) {
         dropdown.classList.remove("open");
         dropdownBtn.setAttribute("aria-expanded", "false");
       }
@@ -49,7 +68,11 @@ function initNavbar() {
   }
 }
 
-/* 2. Universal Video Slot (Support MP4/WebM lokal & link YouTube via VIDEO_CONFIG) */
+/* =====================================================================
+   2. PEMUTAR VIDEO & SMART AUTOPLAY (Mendukung WebM/MP4 Lokal & YouTube)
+   ===================================================================== */
+
+// Ambil ID video (11 karakter) jika alamat yang diisi adalah tautan YouTube
 function extractYouTubeId(url) {
   const match = url.match(
     /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/
@@ -62,21 +85,22 @@ function initVideoSlots() {
   if (!slots.length || typeof VIDEO_CONFIG === "undefined") return;
 
   slots.forEach((slot) => {
-    const key = slot.getAttribute("data-video-slot");
-    const cfg = VIDEO_CONFIG[key];
-    if (!cfg || !cfg.src || !cfg.src.trim()) return;
+    const slotKey = slot.getAttribute("data-video-slot");
+    const config = VIDEO_CONFIG[slotKey];
+    if (!config || !config.src || !config.src.trim()) return;
 
-    const src = cfg.src.trim();
-    const fallbackHtml = slot.innerHTML;
-    const ytId = extractYouTubeId(src);
+    const src = config.src.trim();
+    const fallbackHtml = slot.innerHTML; // Simpan tampilan cadangan jika video gagal dimuat
+    const youtubeId = extractYouTubeId(src);
 
-    if (ytId) {
+    // Opsi A: Jika sumber berupa link YouTube, tampilkan iframe embed
+    if (youtubeId) {
       slot.innerHTML = `
         <div class="video-player-wrap">
           <iframe
             class="video-embed-frame"
-            src="https://www.youtube.com/embed/${ytId}?rel=0"
-            title="${cfg.title || "Video CanteenQ"}"
+            src="https://www.youtube.com/embed/${youtubeId}?rel=0"
+            title="${config.title || "Video CanteenQ"}"
             loading="lazy"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowfullscreen
@@ -86,6 +110,7 @@ function initVideoSlots() {
       return;
     }
 
+    // Opsi B: Jika sumber berupa file video lokal (.webm / .mp4)
     const wrap = document.createElement("div");
     wrap.className = "video-player-wrap";
 
@@ -94,11 +119,12 @@ function initVideoSlots() {
     video.controls = true;
     video.playsInline = true;
     video.setAttribute("playsinline", "");
-    video.preload = "none";
-    if (cfg.poster) video.poster = cfg.poster;
-    video.setAttribute("aria-label", cfg.title || "Video CanteenQ");
+    video.preload = "none"; // Jangan unduh video sebelum terlihat agar halaman cepat terbuka
+    if (config.poster) video.poster = config.poster;
+    video.setAttribute("aria-label", config.title || "Video CanteenQ");
 
-    const shouldAutoplay = Boolean(cfg.autoplay);
+    // Browser modern mewajibkan "muted" agar video boleh autoplay otomatis
+    const shouldAutoplay = Boolean(config.autoplay);
     if (shouldAutoplay) {
       video.muted = true;
       video.defaultMuted = true;
@@ -107,34 +133,42 @@ function initVideoSlots() {
       video.setAttribute("loop", "");
     }
 
-    let sourceAttached = false;
-    let userPaused = false;
-    let programmaticPause = false;
+    let sourceAttached = false;    // Penanda agar tag <source> hanya dipasang sekali
+    let userPaused = false;        // True jika pengguna sengaja menekan tombol Pause
+    let programmaticPause = false; // True jika video dijeda otomatis saat keluar layar
 
-    const attachSource = () => {
+    // Pasang file video hanya saat dibutuhkan (lazy load)
+    function attachSource() {
       if (sourceAttached) return;
       sourceAttached = true;
+
       const source = document.createElement("source");
       source.src = src;
       source.type = src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
+
+      // Jika file video tidak ditemukan, kembalikan banner cadangan
       source.addEventListener("error", () => {
         slot.innerHTML = fallbackHtml;
       });
+
       video.appendChild(source);
       video.load();
-    };
+    }
 
-    const tryAutoplay = () => {
+    // Putar video otomatis selama pengguna belum menekan Pause
+    function tryAutoplay() {
       if (!shouldAutoplay || userPaused) return;
       attachSource();
+
       const playPromise = video.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(() => {
-          // Browser policy blocked autoplay; user can start via native controls
+          // Jika browser tetap memblokir autoplay, pengguna bisa play lewat tombol kontrol
         });
       }
-    };
+    }
 
+    // Catat apakah jeda dilakukan manual oleh pengguna atau otomatis oleh sistem
     video.addEventListener("pause", () => {
       if (programmaticPause) {
         programmaticPause = false;
@@ -145,6 +179,7 @@ function initVideoSlots() {
       }
     });
 
+    // Jika pengguna menekan Play lagi, hapus status jeda manual
     video.addEventListener("play", () => {
       userPaused = false;
     });
@@ -153,13 +188,15 @@ function initVideoSlots() {
     slot.innerHTML = "";
     slot.appendChild(wrap);
 
-    const startObserver = () => {
+    // Pantau apakah kotak video sedang terlihat di layar pengguna
+    function startObserver() {
       if (!("IntersectionObserver" in window)) {
         attachSource();
         tryAutoplay();
         return;
       }
-      const io = new IntersectionObserver(
+
+      const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -168,6 +205,7 @@ function initVideoSlots() {
                 tryAutoplay();
               }
             } else if (!video.paused) {
+              // Hemat baterai/CPU: jeda sementara saat video tidak terlihat di layar
               programmaticPause = true;
               video.pause();
             }
@@ -175,10 +213,11 @@ function initVideoSlots() {
         },
         { rootMargin: "120px 0px", threshold: 0.2 }
       );
-      io.observe(wrap);
-    };
 
-    // Tunda muat video hingga halaman utama (LCP) selesai dimuat
+      observer.observe(wrap);
+    }
+
+    // Tunggu halaman utama (Hero) selesai dimuat dulu baru mulai memantau video
     if (document.readyState === "complete") {
       startObserver();
     } else {
@@ -187,26 +226,43 @@ function initVideoSlots() {
   });
 }
 
-/* Helper swipe sentuh untuk mobile */
-function attachSwipe(el, onLeft, onRight) {
-  if (!el) return;
+/* =====================================================================
+   3. HELPER GESER LAYAR SENTUH (SWIPE MOBILE UNTUK KARUSEL)
+   ===================================================================== */
+function attachSwipe(element, onSwipeLeft, onSwipeRight) {
+  if (!element) return;
+
   let startX = 0;
   let startY = 0;
-  el.addEventListener("touchstart", (e) => {
-    startX = e.changedTouches[0].clientX;
-    startY = e.changedTouches[0].clientY;
-  }, { passive: true });
-  el.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    const dy = e.changedTouches[0].clientY - startY;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
-      if (dx < 0) onLeft();
-      else onRight();
-    }
-  }, { passive: true });
+
+  element.addEventListener(
+    "touchstart",
+    (event) => {
+      startX = event.changedTouches[0].clientX;
+      startY = event.changedTouches[0].clientY;
+    },
+    { passive: true }
+  );
+
+  element.addEventListener(
+    "touchend",
+    (event) => {
+      const diffX = event.changedTouches[0].clientX - startX;
+      const diffY = event.changedTouches[0].clientY - startY;
+
+      // Hanya dianggap swipe jika geseran horizontal > 45px dan lebih besar dari vertikal
+      if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX < 0) onSwipeLeft();
+        else onSwipeRight();
+      }
+    },
+    { passive: true }
+  );
 }
 
-/* 3. Karusel 12 Stan di Halaman Home (Kantin 1-11 -> Kantin DWP Polije) */
+/* =====================================================================
+   4. KARUSEL 12 STAN DI HALAMAN HOME (index.html)
+   ===================================================================== */
 function initHomeCarousel() {
   const photoImg = document.getElementById("homeCarouselImg");
   if (!photoImg || typeof STALLS === "undefined") return;
@@ -216,72 +272,41 @@ function initHomeCarousel() {
   const prevBtn = document.getElementById("homeCarouselPrev");
   const nextBtn = document.getElementById("homeCarouselNext");
   const dotsWrap = document.getElementById("homeCarouselDots");
-  const stallListWrap = document.getElementById("homeStallList");
-  const stallTitleEl = document.getElementById("homeStallTitle");
-  const stallSubEl = document.getElementById("homeStallSub");
-  const stallChipsEl = document.getElementById("homeStallChips");
   const stallCtaEl = document.getElementById("homeStallCta");
   const stageBox = photoImg.closest(".stall-photo-box");
 
   let currentIndex = 0;
+  const AUTO_SLIDE_MS = 4500; // Berganti stan otomatis setiap 4,5 detik
 
+  // Buat 12 tombol titik indikator sesuai jumlah stan di STALLS
   dotsWrap.innerHTML = "";
-  if (stallListWrap) stallListWrap.innerHTML = "";
-  STALLS.forEach((stall, idx) => {
+  STALLS.forEach((stall, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "carousel-dot";
     dot.setAttribute("aria-label", `Pilih ${stall.name}`);
     dot.addEventListener("click", () => {
-      currentIndex = idx;
+      currentIndex = index;
       renderSlide();
       resetTimer();
     });
     dotsWrap.appendChild(dot);
-
-    if (stallListWrap) {
-      const item = document.createElement("button");
-      item.type = "button";
-      item.className = "stan-sidebar-item";
-      item.innerHTML = `
-        <span class="stan-sidebar-num">${idx < 11 ? idx + 1 : "DWP"}</span>
-        <span class="stan-sidebar-name">${stall.name}</span>
-      `;
-      item.addEventListener("click", () => {
-        currentIndex = idx;
-        renderSlide();
-        resetTimer();
-      });
-      stallListWrap.appendChild(item);
-    }
   });
 
+  // Perbarui foto, badge nama stan, tautan detail, dan titik indikator aktif
   function renderSlide() {
     const stall = STALLS[currentIndex];
     const targetHref = `menu-stan.html?stan=${stall.slug}`;
+
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
     badgeEl.textContent = stall.name;
     slideLink.href = targetHref;
-
-    if (stallTitleEl) stallTitleEl.textContent = stall.name;
-    if (stallSubEl) stallSubEl.textContent = stall.subtitle;
     if (stallCtaEl) stallCtaEl.href = targetHref;
-    if (stallChipsEl) {
-      stallChipsEl.innerHTML = stall.makanan
-        .slice(0, 3)
-        .map((m) => `<span class="stan-menu-chip">${m.name} · <strong>${m.price}</strong></span>`)
-        .join("");
-    }
 
-    dotsWrap.querySelectorAll(".carousel-dot").forEach((d, idx) => {
-      d.classList.toggle("active", idx === currentIndex);
+    dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, index) => {
+      dot.classList.toggle("active", index === currentIndex);
     });
-    if (stallListWrap) {
-      stallListWrap.querySelectorAll(".stan-sidebar-item").forEach((el, idx) => {
-        el.classList.toggle("active", idx === currentIndex);
-      });
-    }
   }
 
   function goPrev() {
@@ -296,46 +321,118 @@ function initHomeCarousel() {
     resetTimer();
   }
 
-  prevBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  prevBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     goPrev();
   });
 
-  nextBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    e.stopPropagation();
+  nextBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     goNext();
   });
 
   attachSwipe(stageBox, goNext, goPrev);
 
-  let timer = setInterval(() => {
+  // Timer otomatis untuk berpindah slide setiap 4,5 detik
+  let autoSlideTimer = setInterval(() => {
     currentIndex = (currentIndex + 1) % STALLS.length;
     renderSlide();
-  }, 4500);
+  }, AUTO_SLIDE_MS);
 
   function resetTimer() {
-    clearInterval(timer);
-    timer = setInterval(() => {
+    clearInterval(autoSlideTimer);
+    autoSlideTimer = setInterval(() => {
       currentIndex = (currentIndex + 1) % STALLS.length;
       renderSlide();
-    }, 4500);
+    }, AUTO_SLIDE_MS);
   }
 
   renderSlide();
 }
 
-/* 4. Halaman Menu & Stan (1:1 Layout + Touch Swipe Mobile) */
+/* =====================================================================
+   5. HALAMAN MENU & STAN (menu-stan.html)
+   ===================================================================== */
+
+// Kamus deskripsi singkat otomatis berdasarkan kata kunci nama menu
+const MENU_DESC_RULES = [
+  { keywords: ["lalapan"], desc: "Nasi hangat, lauk goreng gurih, lalapan segar & sambal." },
+  { keywords: ["soto"], desc: "Kuah soto hangat kaya rempah disajikan dengan nasi." },
+  { keywords: ["rawon"], desc: "Kuah kluwek gurih khas Jawa Timur dengan potongan daging." },
+  { keywords: ["bakso"], desc: "Bakso daging kenyal dengan kuah kaldu gurih hangat." },
+  { keywords: ["cui mie", "mie ayam", "bakmie"], desc: "Mie lembut dengan topping ayam gurih dan pelengkap." },
+  { keywords: ["mie instan"], desc: "Mie instan hangat dimasak sesuai selera, cocok untuk jeda kuliah." },
+  { keywords: ["nasi goreng"], desc: "Nasi goreng bumbu gurih dimasak segar saat dipesan." },
+  { keywords: ["bihun"], desc: "Bihun goreng lembut dengan bumbu gurih dan sayuran." },
+  { keywords: ["nasi kuning"], desc: "Nasi kuning harum rempah lengkap dengan lauk pilihan." },
+  { keywords: ["nasi uduk"], desc: "Nasi uduk gurih santan dengan lauk ayam suwir & kering tempe." },
+  { keywords: ["nasi daun jeruk"], desc: "Nasi wangi daun jeruk dipadukan ayam krispi renyah." },
+  { keywords: ["nasi rames"], desc: "Nasi rames rumahan lengkap dengan lauk dan sambal." },
+  { keywords: ["nasi kotak"], desc: "Paket nasi kotak praktis dengan lauk lengkap untuk makan siang." },
+  { keywords: ["nasi sterofoam"], desc: "Porsi praktis siap bawa dengan lauk pilihan." },
+  { keywords: ["pecel"], desc: "Sayuran rebus segar disiram bumbu kacang gurih pedas." },
+  { keywords: ["lodeh", "sayur"], desc: "Masakan sayur rumahan hangat dengan lauk pilihan." },
+  { keywords: ["kare"], desc: "Kuah kare ayam gurih berbumbu rempah hangat." },
+  { keywords: ["empal"], desc: "Empal daging empuk bumbu manis gurih khas rumahan." },
+  { keywords: ["ayam geprek", "ayam kremes", "ayam pandan", "ayam pedas"], desc: "Ayam goreng berbumbu gurih disajikan dengan nasi hangat." },
+  { keywords: ["tahu tek"], desc: "Tahu goreng, lontong/nasi, tauge & siraman bumbu petis." },
+  { keywords: ["tahu gejrot"], desc: "Tahu goreng renyah disiram kuah bawang pedas manis." },
+  { keywords: ["tahu kocek", "tahu walik", "tahu kress"], desc: "Camilan tahu goreng renyah gurih disajikan hangat." },
+  { keywords: ["sosis"], desc: "Aneka sosis & bakaran gurih dengan saus pilihan." },
+  { keywords: ["corndog"], desc: "Corndog renyah dengan isian keju mozzarella lumer." },
+  { keywords: ["chikuro"], desc: "Camilan gurih renyah cocok untuk teman santai." },
+  { keywords: ["sempol", "cilok", "cilor", "maklor", "pentol"], desc: "Jajanan kampus gurih hangat dengan pilihan bumbu & saus." },
+  { keywords: ["tela"], desc: "Singkong goreng renyah dengan taburan aneka rasa." },
+  { keywords: ["piscok"], desc: "Pisang cokelat lumer dibalut kulit renyah manis." },
+  { keywords: ["gado"], desc: "Sayuran segar, tahu, tempe & siraman bumbu kacang." },
+  { keywords: ["sop kikil"], desc: "Kuah sop hangat segar dengan potongan kikil empuk." },
+  { keywords: ["sego cokot"], desc: "Nasi kepal isi lauk praktis, pas untuk sarapan cepat." },
+  { keywords: ["omlet", "telur"], desc: "Olahan telur hangat bergizi untuk lauk pendamping." },
+  { keywords: ["wader"], desc: "Ikan wader goreng renyah gurih cocok untuk lauk." },
+  { keywords: ["nugget"], desc: "Nugget goreng renyah disajikan hangat dengan saus." },
+  { keywords: ["kerupuk"], desc: "Kerupuk renyah pelengkap makan siang." },
+  { keywords: ["buah potong"], desc: "Potongan buah segar siap santap yang menyegarkan." },
+  { keywords: ["jus"], desc: "Jus buah segar diblender dingin saat dipesan." },
+  { keywords: ["matcha", "chocolate", "kopi susu"], desc: "Minuman dingin kekinian creamy dan menyegarkan." },
+  { keywords: ["es teh", "teh hangat"], desc: "Seduhan teh wangi pilihan, segar dinikmati kapan saja." },
+  { keywords: ["es jeruk", "jeruk hangat"], desc: "Perasan jeruk asli kaya vitamin C, segar alami." },
+  { keywords: ["kopi", "good day"], desc: "Kopi nikmat untuk menemani aktivitas kuliah." },
+  { keywords: ["wedang jahe"], desc: "Minuman jahe hangat tradisional yang melegakan." }
+];
+
+// Cari deskripsi menu: pakai item.desc jika diisi manual, atau cocokkan dengan MENU_DESC_RULES
+function getMenuDescription(item, category) {
+  if (item.desc) return item.desc;
+
+  const lowerName = item.name.toLowerCase();
+  if (lowerName === "nasi") {
+    return "Nasi putih pulen hangat sebagai tambahan porsi.";
+  }
+
+  for (const rule of MENU_DESC_RULES) {
+    if (rule.keywords.some((word) => lowerName.includes(word))) {
+      return rule.desc;
+    }
+  }
+
+  return category.toLowerCase().includes("minum")
+    ? "Minuman segar disajikan langsung di stan."
+    : "Hidangan lezat disajikan hangat langsung di stan.";
+}
+
 function initMenuStanPage() {
   const photoImg = document.getElementById("stanDetailImg");
   if (!photoImg || typeof STALLS === "undefined") return;
 
+  // Baca parameter URL (contoh: menu-stan.html?stan=k5) untuk memilih stan awal
   const params = new URLSearchParams(window.location.search);
   const slug = params.get("stan") || "k1";
-  let currentIndex = STALLS.findIndex((s) => s.slug === slug);
+  let currentIndex = STALLS.findIndex((stall) => stall.slug === slug);
   if (currentIndex === -1) currentIndex = 0;
 
+  // Ambil elemen-elemen HTML yang akan diisi datanya secara dinamis
   const badgeEl = document.getElementById("stanDetailBadge");
   const prevBtn = document.getElementById("stanDetailPrev");
   const nextBtn = document.getElementById("stanDetailNext");
@@ -356,14 +453,16 @@ function initMenuStanPage() {
   const searchTitle = document.getElementById("searchResultsTitle");
   const searchGrid = document.getElementById("searchResultsGrid");
 
+  // Buat tombol titik indikator karusel & tombol pilih cepat (Kantin 1 - DWP)
   dotsWrap.innerHTML = "";
   if (quickPillsWrap) quickPillsWrap.innerHTML = "";
-  STALLS.forEach((stall, idx) => {
+
+  STALLS.forEach((stall, index) => {
     const dot = document.createElement("button");
     dot.type = "button";
     dot.className = "carousel-dot";
     dot.setAttribute("aria-label", `Lihat ${stall.name}`);
-    dot.addEventListener("click", () => renderStall(idx));
+    dot.addEventListener("click", () => renderStall(index));
     dotsWrap.appendChild(dot);
 
     if (quickPillsWrap) {
@@ -371,72 +470,22 @@ function initMenuStanPage() {
       pill.type = "button";
       pill.className = "stall-quick-pill";
       pill.textContent = stall.name;
-      pill.addEventListener("click", () => renderStall(idx));
+      pill.addEventListener("click", () => renderStall(index));
       quickPillsWrap.appendChild(pill);
     }
   });
 
-  function getMenuDescription(item, category) {
-    if (item.desc) return item.desc;
-    const n = item.name.toLowerCase();
-    if (n.includes("lalapan")) return "Nasi hangat, lauk goreng gurih, lalapan segar & sambal.";
-    if (n.includes("soto")) return "Kuah soto hangat kaya rempah disajikan dengan nasi.";
-    if (n.includes("rawon")) return "Kuah kluwek gurih khas Jawa Timur dengan potongan daging.";
-    if (n.includes("bakso")) return "Bakso daging kenyal dengan kuah kaldu gurih hangat.";
-    if (n.includes("cui mie") || n.includes("mie ayam") || n.includes("bakmie")) return "Mie lembut dengan topping ayam gurih dan pelengkap.";
-    if (n.includes("mie instan")) return "Mie instan hangat dimasak sesuai selera, cocok untuk jeda kuliah.";
-    if (n.includes("nasi goreng")) return "Nasi goreng bumbu gurih dimasak segar saat dipesan.";
-    if (n.includes("bihun")) return "Bihun goreng lembut dengan bumbu gurih dan sayuran.";
-    if (n.includes("nasi kuning")) return "Nasi kuning harum rempah lengkap dengan lauk pilihan.";
-    if (n.includes("nasi uduk")) return "Nasi uduk gurih santan dengan lauk ayam suwir & kering tempe.";
-    if (n.includes("nasi daun jeruk")) return "Nasi wangi daun jeruk dipadukan ayam krispi renyah.";
-    if (n.includes("nasi rames")) return "Nasi rames rumahan lengkap dengan lauk dan sambal.";
-    if (n.includes("nasi kotak")) return "Paket nasi kotak praktis dengan lauk lengkap untuk makan siang.";
-    if (n.includes("nasi sterofoam")) return "Porsi praktis siap bawa dengan lauk pilihan.";
-    if (n.includes("pecel")) return "Sayuran rebus segar disiram bumbu kacang gurih pedas.";
-    if (n.includes("lodeh") || n.includes("sayur")) return "Masakan sayur rumahan hangat dengan lauk pilihan.";
-    if (n.includes("kare")) return "Kuah kare ayam gurih berbumbu rempah hangat.";
-    if (n.includes("empal")) return "Empal daging empuk bumbu manis gurih khas rumahan.";
-    if (n.includes("ayam geprek") || n.includes("ayam kremes") || n.includes("ayam pandan") || n.includes("ayam pedas")) return "Ayam goreng berbumbu gurih disajikan dengan nasi hangat.";
-    if (n.includes("tahu tek")) return "Tahu goreng, lontong/nasi, tauge & siraman bumbu petis.";
-    if (n.includes("tahu gejrot")) return "Tahu goreng renyah disiram kuah bawang pedas manis.";
-    if (n.includes("tahu kocek") || n.includes("tahu walik") || n.includes("tahu kress")) return "Camilan tahu goreng renyah gurih disajikan hangat.";
-    if (n.includes("sosis")) return "Aneka sosis & bakaran gurih dengan saus pilihan.";
-    if (n.includes("corndog")) return "Corndog renyah dengan isian keju mozzarella lumer.";
-    if (n.includes("chikuro")) return "Camilan gurih renyah cocok untuk teman santai.";
-    if (n.includes("sempol") || n.includes("cilok") || n.includes("cilor") || n.includes("maklor") || n.includes("pentol")) return "Jajanan kampus gurih hangat dengan pilihan bumbu & saus.";
-    if (n.includes("tela")) return "Singkong goreng renyah dengan taburan aneka rasa.";
-    if (n.includes("piscok")) return "Pisang cokelat lumer dibalut kulit renyah manis.";
-    if (n.includes("gado")) return "Sayuran segar, tahu, tempe & siraman bumbu kacang.";
-    if (n.includes("sop kikil")) return "Kuah sop hangat segar dengan potongan kikil empuk.";
-    if (n.includes("sego cokot")) return "Nasi kepal isi lauk praktis, pas untuk sarapan cepat.";
-    if (n.includes("omlet") || n.includes("telur")) return "Olahan telur hangat bergizi untuk lauk pendamping.";
-    if (n.includes("wader")) return "Ikan wader goreng renyah gurih cocok untuk lauk.";
-    if (n.includes("nugget")) return "Nugget goreng renyah disajikan hangat dengan saus.";
-    if (n.includes("kerupuk")) return "Kerupuk renyah pelengkap makan siang.";
-    if (n.includes("buah potong")) return "Potongan buah segar siap santap yang menyegarkan.";
-    if (n.includes("jus")) return "Jus buah segar diblender dingin saat dipesan.";
-    if (n.includes("matcha") || n.includes("chocolate") || n.includes("kopi susu")) return "Minuman dingin kekinian creamy dan menyegarkan.";
-    if (n.includes("es teh") || n.includes("teh hangat")) return "Seduhan teh wangi pilihan, segar dinikmati kapan saja.";
-    if (n.includes("es jeruk") || n.includes("jeruk hangat")) return "Perasan jeruk asli kaya vitamin C, segar alami.";
-    if (n.includes("kopi") || n.includes("good day")) return "Kopi nikmat untuk menemani aktivitas kuliah.";
-    if (n.includes("wedang jahe")) return "Minuman jahe hangat tradisional yang melegakan.";
-    if (n === "nasi") return "Nasi putih pulen hangat sebagai tambahan porsi.";
-    return category.toLowerCase().includes("minum")
-      ? "Minuman segar disajikan langsung di stan."
-      : "Hidangan lezat disajikan hangat langsung di stan.";
-  }
-
-  function renderCards(items, stallName, category) {
+  // Susun kumpulan HTML kartu menu untuk satu kategori (Makanan / Minuman)
+  function renderCards(items, category) {
     return items
       .map(
-        (m) => `
+        (menu) => `
         <article class="menu-photo-card">
-          <img src="${m.img}" alt="${m.name}" class="menu-photo-thumb" loading="lazy" />
+          <img src="${menu.img}" alt="${menu.name}" class="menu-photo-thumb" loading="lazy" />
           <div class="menu-photo-body">
-            <h4>${m.name}</h4>
-            <p class="menu-photo-meta">${getMenuDescription(m, category)}</p>
-            <p class="menu-photo-price">${m.price}</p>
+            <h4>${menu.name}</h4>
+            <p class="menu-photo-meta">${getMenuDescription(menu, category)}</p>
+            <p class="menu-photo-price">${menu.price}</p>
           </div>
         </article>
       `
@@ -444,9 +493,11 @@ function initMenuStanPage() {
       .join("");
   }
 
-  function renderStall(idx) {
-    currentIndex = idx;
-    const stall = STALLS[idx];
+  // Tampilkan informasi lengkap satu stan ke dalam halaman
+  function renderStall(index) {
+    currentIndex = index;
+    const stall = STALLS[index];
+
     document.title = `${stall.name} - Menu & Stan - CanteenQ`;
     window.history.replaceState({}, "", `${window.location.pathname}?stan=${stall.slug}`);
 
@@ -457,79 +508,88 @@ function initMenuStanPage() {
     descEl.textContent = stall.description;
     noteEl.textContent = stall.note;
 
+    // Tampilkan daftar jam buka dengan badge warna hijau (buka) / merah (tutup)
     hoursEl.innerHTML = stall.hours
-      .map((h) => {
-        const isClosed = /tutup/i.test(h.time);
-        const badgeCls = isClosed ? "hours-time-badge closed" : "hours-time-badge open";
-        const label = isClosed ? h.time : `${h.time} WIB`;
-        return `<li class="hours-row"><span class="hours-day">${h.day}</span><span class="${badgeCls}">${label}</span></li>`;
+      .map((item) => {
+        const isClosed = /tutup/i.test(item.time);
+        const badgeClass = isClosed ? "hours-time-badge closed" : "hours-time-badge open";
+        const timeLabel = isClosed ? item.time : `${item.time} WIB`;
+        return `<li class="hours-row"><span class="hours-day">${item.day}</span><span class="${badgeClass}">${timeLabel}</span></li>`;
       })
       .join("");
 
-    const g1 = stall.group1Title || "Makanan";
-    const g2 = stall.group2Title || "Minuman";
-    foodLabel.textContent = g1;
-    drinkLabel.textContent = g2;
+    const group1 = stall.group1Title || "Makanan";
+    const group2 = stall.group2Title || "Minuman";
+    foodLabel.textContent = group1;
+    drinkLabel.textContent = group2;
 
-    foodGrid.innerHTML = renderCards(stall.makanan, stall.name, g1);
-    drinkGrid.innerHTML = renderCards(stall.minuman, stall.name, g2);
+    foodGrid.innerHTML = renderCards(stall.makanan, group1);
+    drinkGrid.innerHTML = renderCards(stall.minuman, group2);
 
-    dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => {
-      d.classList.toggle("active", i === idx);
+    // Tandai dot & tombol pilih cepat yang sedang aktif
+    dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
     });
     if (quickPillsWrap) {
-      quickPillsWrap.querySelectorAll(".stall-quick-pill").forEach((p, i) => {
-        p.classList.toggle("active", i === idx);
+      quickPillsWrap.querySelectorAll(".stall-quick-pill").forEach((pill, i) => {
+        pill.classList.toggle("active", i === index);
       });
     }
   }
 
-  // Pencarian menu lintas 12 stan
+  // Fitur pencarian menu lintas seluruh 12 stan secara real-time
   if (searchInput && searchBox && searchGrid && searchTitle) {
     const allItems = [];
-    STALLS.forEach((stall, stallIdx) => {
-      const g1 = stall.group1Title || "Makanan";
-      const g2 = stall.group2Title || "Minuman";
-      stall.makanan.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx, cat: g1 }));
-      stall.minuman.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx, cat: g2 }));
+    STALLS.forEach((stall, stallIndex) => {
+      const group1 = stall.group1Title || "Makanan";
+      const group2 = stall.group2Title || "Minuman";
+      stall.makanan.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group1 }));
+      stall.minuman.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group2 }));
     });
 
     function runSearch() {
-      const q = searchInput.value.trim().toLowerCase();
-      if (searchClear) searchClear.hidden = q.length === 0;
-      if (!q) {
+      const query = searchInput.value.trim().toLowerCase();
+      if (searchClear) searchClear.hidden = query.length === 0;
+
+      if (!query) {
         searchBox.hidden = true;
         return;
       }
-      const hits = allItems.filter(
-        (item) => item.name.toLowerCase().includes(q) || item.stallName.toLowerCase().includes(q)
+
+      const matches = allItems.filter(
+        (item) =>
+          item.name.toLowerCase().includes(query) ||
+          item.stallName.toLowerCase().includes(query)
       );
+
       searchBox.hidden = false;
       searchTitle.textContent =
-        hits.length > 0
-          ? `Ditemukan ${hits.length} menu untuk "${searchInput.value.trim()}"`
+        matches.length > 0
+          ? `Ditemukan ${matches.length} menu untuk "${searchInput.value.trim()}"`
           : `Menu "${searchInput.value.trim()}" tidak ditemukan di 12 stan.`;
 
-      searchGrid.innerHTML = hits
+      // Tampilkan maksimal 15 hasil pencarian teratas
+      searchGrid.innerHTML = matches
         .slice(0, 15)
         .map(
-          (m) => `
-          <button type="button" class="menu-photo-card menu-search-card" data-stall-idx="${m.stallIdx}">
-            <img src="${m.img}" alt="${m.name}" class="menu-photo-thumb" loading="lazy" />
+          (item) => `
+          <button type="button" class="menu-photo-card menu-search-card" data-stall-idx="${item.stallIdx}">
+            <img src="${item.img}" alt="${item.name}" class="menu-photo-thumb" loading="lazy" />
             <div class="menu-photo-body">
-              <h4>${m.name}</h4>
-              <p class="menu-photo-meta">${m.stallName} · ${m.cat}</p>
-              <p class="menu-photo-price">${m.price}</p>
+              <h4>${item.name}</h4>
+              <p class="menu-photo-meta">${item.stallName} &middot; ${item.cat}</p>
+              <p class="menu-photo-price">${item.price}</p>
             </div>
           </button>
         `
         )
         .join("");
 
+      // Klik kartu hasil pencarian -> langsung pindah ke stan penjualnya
       searchGrid.querySelectorAll("[data-stall-idx]").forEach((card) => {
         card.addEventListener("click", () => {
-          const targetIdx = Number(card.getAttribute("data-stall-idx"));
-          renderStall(targetIdx);
+          const targetIndex = Number(card.getAttribute("data-stall-idx"));
+          renderStall(targetIndex);
           searchInput.value = "";
           if (searchClear) searchClear.hidden = true;
           searchBox.hidden = true;
@@ -548,6 +608,7 @@ function initMenuStanPage() {
     }
   }
 
+  // Navigasi tombol panah kiri/kanan dan swipe layar sentuh
   const goPrev = () => renderStall((currentIndex - 1 + STALLS.length) % STALLS.length);
   const goNext = () => renderStall((currentIndex + 1) % STALLS.length);
 
@@ -558,52 +619,58 @@ function initMenuStanPage() {
   renderStall(currentIndex);
 }
 
-/* 5. Validasi Ketat & Spesifik Per-Kolom untuk Form Kontak (Home & Kontak & Bantuan) */
+/* =====================================================================
+   6. VALIDASI FORM KONTAK & BANTUAN (index.html & kontak.html)
+   ===================================================================== */
+
+// Fungsi murni untuk memeriksa 1 kolom form; mengembalikan "" jika valid
 function validateContactField(name, rawValue) {
-  const val = rawValue.trim();
+  const value = rawValue.trim();
 
   if (name === "nama") {
-    if (!val) return "Nama wajib diisi.";
-    if (!/^[A-Za-z\s'.]+$/.test(val)) {
+    if (!value) return "Nama wajib diisi.";
+    // Hanya boleh huruf A-Z, spasi, tanda petik satu ('), dan titik (.)
+    if (!/^[A-Za-z\s'.]+$/.test(value)) {
       return "Nama tidak boleh mengandung angka atau karakter khusus selain koma atas (') dan titik (.).";
     }
-    if ((val.match(/[A-Za-z]/g) || []).length < 2) {
+    if ((value.match(/[A-Za-z]/g) || []).length < 2) {
       return "Masukkan nama yang valid (minimal 2 huruf).";
     }
     return "";
   }
 
   if (name === "email") {
-    if (!val) return "Email wajib diisi.";
-    if (!/^[A-Za-z0-9._%+-]+@(gmail\.com|student\.polije\.ac\.id|polije\.ac\.id)$/i.test(val)) {
+    if (!value) return "Email wajib diisi.";
+    // Hanya menerima domain Gmail atau email resmi Politeknik Negeri Jember
+    if (!/^[A-Za-z0-9._%+-]+@(gmail\.com|student\.polije\.ac\.id|polije\.ac\.id)$/i.test(value)) {
       return "Email hanya menerima domain @gmail.com, @student.polije.ac.id, atau @polije.ac.id.";
     }
     return "";
   }
 
   if (name === "hp") {
-    if (!val) return "No HP wajib diisi.";
-    if (!/^\d+$/.test(val)) {
+    if (!value) return "No HP wajib diisi.";
+    if (!/^\d+$/.test(value)) {
       return "No HP hanya boleh berisi angka tanpa spasi atau simbol.";
     }
-    if (!val.startsWith("08")) {
+    if (!value.startsWith("08")) {
       return "No HP harus diawali dengan format 08 (contoh: 087861448372).";
     }
-    if (val.length < 10 || val.length > 13) {
+    if (value.length < 10 || value.length > 13) {
       return "No HP harus terdiri dari 10 hingga 13 digit (diawali 08).";
     }
     return "";
   }
 
   if (name === "subject") {
-    if (!val) return "Subject wajib diisi.";
-    if (val.length < 3) return "Subject minimal 3 karakter.";
+    if (!value) return "Subject wajib diisi.";
+    if (value.length < 3) return "Subject minimal 3 karakter.";
     return "";
   }
 
   if (name === "pesan") {
-    if (!val) return "Pesan Anda wajib diisi.";
-    if (val.length < 5) return "Pesan terlalu singkat (minimal 5 karakter).";
+    if (!value) return "Pesan Anda wajib diisi.";
+    if (value.length < 5) return "Pesan terlalu singkat (minimal 5 karakter).";
     return "";
   }
 
@@ -612,7 +679,7 @@ function validateContactField(name, rawValue) {
 
 function initContactForms() {
   const forms = document.querySelectorAll(".js-contact-form");
-  const fieldDefs = [
+  const fields = [
     { name: "nama", label: "Nama" },
     { name: "email", label: "Email" },
     { name: "hp", label: "No HP" },
@@ -621,14 +688,16 @@ function initContactForms() {
   ];
 
   forms.forEach((form) => {
-    const errBox = form.parentElement.querySelector(".js-form-error");
-    const okBox = form.parentElement.querySelector(".js-form-success");
+    const errorBanner = form.parentElement.querySelector(".js-form-error");
+    const successBanner = form.parentElement.querySelector(".js-form-success");
+    const fieldErrorEls = {};
 
-    // Pastikan setiap kolom punya elemen pesan error inline sendiri + inputmode numeric utk No HP
-    const errorEls = {};
-    fieldDefs.forEach(({ name }) => {
+    // Siapkan tempat pesan error di bawah setiap input
+    fields.forEach(({ name }) => {
       const input = form.elements[name];
       if (!input) return;
+
+      // Munculkan keyboard angka di HP saat mengisi No HP
       if (name === "hp") input.setAttribute("inputmode", "numeric");
 
       let errEl = input.parentElement.querySelector(".field-error");
@@ -638,43 +707,44 @@ function initContactForms() {
         errEl.setAttribute("role", "alert");
         input.insertAdjacentElement("afterend", errEl);
       }
-      errorEls[name] = errEl;
+      fieldErrorEls[name] = errEl;
 
-      // Hapus / perbarui pesan error secara real-time saat user mengetik
+      // Perbarui status error secara langsung saat pengguna memperbaiki ketikannya
       input.addEventListener("input", () => {
         if (!input.classList.contains("is-invalid")) return;
-        const msg = validateContactField(name, input.value);
-        if (!msg) {
+        const message = validateContactField(name, input.value);
+        if (!message) {
           input.classList.remove("is-invalid");
           input.removeAttribute("aria-invalid");
           errEl.textContent = "";
           errEl.classList.remove("show");
         } else {
-          errEl.textContent = msg;
+          errEl.textContent = message;
         }
       });
     });
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      errBox.classList.remove("show");
-      okBox.classList.remove("show");
+    // Validasi seluruh kolom saat tombol Kirim ditekan
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      errorBanner.classList.remove("show");
+      successBanner.classList.remove("show");
 
-      const invalidFields = [];
+      const invalidLabels = [];
       let firstInvalidInput = null;
 
-      fieldDefs.forEach(({ name, label }) => {
+      fields.forEach(({ name, label }) => {
         const input = form.elements[name];
-        const errEl = errorEls[name];
+        const errEl = fieldErrorEls[name];
         if (!input || !errEl) return;
 
-        const msg = validateContactField(name, input.value);
-        if (msg) {
+        const message = validateContactField(name, input.value);
+        if (message) {
           input.classList.add("is-invalid");
           input.setAttribute("aria-invalid", "true");
-          errEl.textContent = msg;
+          errEl.textContent = message;
           errEl.classList.add("show");
-          invalidFields.push(label);
+          invalidLabels.push(label);
           if (!firstInvalidInput) firstInvalidInput = input;
         } else {
           input.classList.remove("is-invalid");
@@ -684,16 +754,16 @@ function initContactForms() {
         }
       });
 
-      if (invalidFields.length > 0) {
-        errBox.textContent = `Periksa kembali pengisian pada kolom: ${invalidFields.join(", ")}.`;
-        errBox.classList.add("show");
+      if (invalidLabels.length > 0) {
+        errorBanner.textContent = `Periksa kembali pengisian pada kolom: ${invalidLabels.join(", ")}.`;
+        errorBanner.classList.add("show");
         if (firstInvalidInput) firstInvalidInput.focus();
         return;
       }
 
-      okBox.textContent =
+      successBanner.textContent =
         "Pesan simulasi berhasil dikirim! Terima kasih telah menghubungi CanteenQ (halaman ini merupakan simulasi).";
-      okBox.classList.add("show");
+      successBanner.classList.add("show");
       form.reset();
     });
   });

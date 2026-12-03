@@ -1,3 +1,15 @@
+// =====================================================================
+// FILE DATA CANTEENQ (Database Statis Website Kantin Polije)
+// =====================================================================
+// File ini menyimpan 2 data utama yang dibaca oleh js/main.js:
+//   1. VIDEO_CONFIG -> sumber video untuk Home & halaman Panduan.
+//      Isi "src" dengan file lokal (.webm/.mp4) atau link YouTube.
+//      Atur "autoplay: true" jika video ingin langsung berputar otomatis.
+//   2. STALLS -> daftar 12 stan kantin beserta foto, jam buka,
+//      daftar "makanan", dan daftar "minuman".
+//      Untuk mengubah harga atau menambah menu baru, cukup edit di sini.
+// =====================================================================
+
 // Konfigurasi Video CanteenQ
 const VIDEO_CONFIG = {
   suasana: {
@@ -25,7 +37,6 @@ const STALLS = [
     slug: "k1",
     name: "Kantin 1",
     photo: "assets/stan-k1-home.webp",
-    photoPosition: "50% 31%",
     subtitle: "Nasi lalapan, nasi rames, nasi uduk, dan soto babat",
     description: "Menyediakan nasi lalapan wader, lele krispi, dan ayam betutu goreng, nasi rames telur/ayam bali, nasi uduk ayam suwir, nasi soto babat, nasi kotak & sterofoam, serta mie instan. Tersedia juga aneka minuman hangat dan dingin.",
     hours: [
@@ -63,7 +74,6 @@ const STALLS = [
     slug: "k2",
     name: "Kantin 2",
     photo: "assets/stan-k2.webp",
-    photoPosition: "50% 16%",
     subtitle: "Nasi rawon, nasi kuning, nasi daun jeruk, dan mie ayam",
     description: "Menjual nasi rawon sedang dan jumbo, nasi kuning ayam atau telur bali, nasi daun jeruk ayam krispi, mie ayam solo, mie instan, serta nasi kotak dan sterofoam. Pilihan minuman tersedia dingin maupun hangat.",
     hours: [
@@ -99,7 +109,6 @@ const STALLS = [
     slug: "k3",
     name: "Kantin 3",
     photo: "assets/stan-k3.webp",
-    photoPosition: "50% 48%",
     subtitle: "Nasi sayur rumahan, pecel, sayur bening, dan soto",
     description: "Pilihan masakan rumahan seperti nasi sayur tumis, nasi sayur lodeh, sayur bening, dan nasi pecel dengan lauk telur atau tongkol, ditambah soto ayam, mie instan, serta aneka minuman hangat dan dingin.",
     hours: [
@@ -138,7 +147,6 @@ const STALLS = [
     slug: "k4",
     name: "Kantin 4",
     photo: "assets/stan-k4.webp",
-    photoPosition: "50% 38%",
     subtitle: "Tahu tek, nasi lalapan, dan sego cokot",
     description: "Stan ini menyediakan nasi dan lontong tahu tek, tahu tek sterofoam, nasi lalapan ayam goreng telur sambel ijo, nasi omlet telur, nasi sosis bakar, sego cokot, hingga mie instan. Minuman hangat dan dingin juga tersedia langsung di stan.",
     hours: [
@@ -175,7 +183,6 @@ const STALLS = [
     slug: "k5",
     name: "Kantin 5",
     photo: "assets/stan-k5.webp",
-    photoPosition: "50% 29%",
     subtitle: "Cui mie, ayam geprek krispi, dan nasi lalapan",
     description: "Tersedia cui mie ayam dan cui mie pedas, nasi ayam geprek krispi, nasi ayam goreng kremes, nasi lalapan nugget dan rempelo ati, serta nasi kotak & sterofoam. Dilengkapi pilihan minuman hangat dan dingin.",
     hours: [
@@ -210,7 +217,6 @@ const STALLS = [
     slug: "k6",
     name: "Kantin 6",
     photo: "assets/stan-k6.webp",
-    photoPosition: "50% 31%",
     subtitle: "Nasi goreng, bakmie, bihun goreng, dan kare ayam",
     description: "Melayani pesanan nasi goreng biasa dan nasi goreng sosis, nasi kare ayam, nasi lalapan ayam laos, bakmie goreng/kuah, bihun goreng, serta mie instan. Tersedia juga pilihan minuman teh, jeruk, kopi hitam, Good Day, dan wedang jahe.",
     hours: [
@@ -247,7 +253,6 @@ const STALLS = [
     slug: "k7",
     name: "Kantin 7",
     photo: "assets/stan-k7.webp",
-    photoPosition: "50% 36%",
     subtitle: "Soto daging, bakso, dan aneka nasi lalapan tahu tempe",
     description: "Menyajikan menu berkuah seperti nasi soto daging dan bakso campur, serta aneka nasi lalapan tahu tempe (ayam goreng kalasan, ayam bakar, rolade ayam, jamur krispi, dan pentol bakar). Dilengkapi pilihan minuman hangat dan dingin.",
     hours: [
@@ -283,7 +288,6 @@ const STALLS = [
     slug: "k8",
     name: "Kantin 8",
     photo: "assets/stan-k8.webp",
-    photoPosition: "50% 16%",
     subtitle: "Nasi rempah, empal daging, dan ayam goreng pandan",
     description: "Menawarkan nasi putih dan nasi rempah dengan pilihan lauk empal daging atau ayam goreng pandan. Untuk minumannya tersedia teh dan jeruk, baik hangat maupun es.",
     hours: [
@@ -308,7 +312,6 @@ const STALLS = [
     slug: "k9",
     name: "Kantin 9",
     photo: "assets/stan-k9.webp",
-    photoPosition: "50% 31%",
     subtitle: "Sop kikil, ayam pedas, gado-gado, dan lalapan 4T",
     description: "Pilihan makanannya meliputi nasi sop kikil, nasi ayam pedas, nasi lalapan 4T (telur, tahu, tempe, terong), gado-gado, cilok campur, tahu walik, mie instan, serta nasi kotak & sterofoam. Tersedia pula aneka minuman hangat dan dingin.",
     hours: [
@@ -344,7 +347,6 @@ const STALLS = [
     slug: "k10",
     name: "Kantin 10",
     photo: "assets/stan-k10.webp",
-    photoPosition: "50% 50%",
     subtitle: "Aneka sosis, tahu gejrot, tahu kress, dan corndog",
     description: "Stan jajanan dengan pilihan paket aneka sosis, chikuro, corndog mozzarella, sempol, tahu gejrot, hingga tahu kress aneka rasa. Tanyakan varian rasa dan saus yang tersedia saat memesan di stan.",
     hours: [
@@ -369,7 +371,6 @@ const STALLS = [
     slug: "k11",
     name: "Kantin 11",
     photo: "assets/stan-k11.webp",
-    photoPosition: "50% 88%",
     subtitle: "Jajanan ringan dan camilan",
     description: "Menjual camilan seperti cilor dan maklor aneka rasa, pentol tahu bakar, piscok aneka, tahu kocek, serta tela-tela aneka rasa. Sampaikan pilihan bumbu atau tingkat pedas langsung saat membeli.",
     hours: [
@@ -391,7 +392,6 @@ const STALLS = [
     slug: "dwp",
     name: "Kantin DWP Polije",
     photo: "assets/stan-dwp.webp",
-    photoPosition: "50% 55%",
     subtitle: "Aneka buah potong, jus buah segar, dan minuman dingin",
     description: "Kantin Dharma Wanita Polije yang menyediakan aneka buah potong segar, berbagai jus buah dan jus mix dua varian, serta minuman dingin seperti ice kopi susu gula aren, ice matcha latte tumbler, dan ice chocolate tumbler. Tanyakan stok buah langsung di stan.",
     hours: [
