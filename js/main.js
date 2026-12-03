@@ -478,6 +478,7 @@ function initMenuStanPage() {
 
   // Susun kumpulan HTML kartu menu untuk satu kategori (Makanan / Minuman)
   function renderCards(items, category) {
+    if (!Array.isArray(items)) return "";
     return items
       .map(
         (menu) => `
@@ -511,7 +512,7 @@ function initMenuStanPage() {
     noteEl.textContent = stall.note;
 
     // Tampilkan daftar jam buka dengan badge warna hijau (buka) / merah (tutup)
-    hoursEl.innerHTML = stall.hours
+    hoursEl.innerHTML = (stall.hours || [])
       .map((item) => {
         const isClosed = /tutup/i.test(item.time);
         const badgeClass = isClosed ? "hours-time-badge closed" : "hours-time-badge open";
@@ -522,11 +523,19 @@ function initMenuStanPage() {
 
     const group1 = stall.group1Title || "Makanan";
     const group2 = stall.group2Title || "Minuman";
+    const foodItems = Array.isArray(stall.makanan) ? stall.makanan : [];
+    const drinkItems = Array.isArray(stall.minuman) ? stall.minuman : [];
+
     foodLabel.textContent = group1;
     drinkLabel.textContent = group2;
 
-    foodGrid.innerHTML = renderCards(stall.makanan, group1);
-    drinkGrid.innerHTML = renderCards(stall.minuman, group2);
+    foodGrid.innerHTML = renderCards(foodItems, group1);
+    drinkGrid.innerHTML = renderCards(drinkItems, group2);
+
+    const foodGroup = foodGrid.closest(".menu-group");
+    const drinkGroup = drinkGrid.closest(".menu-group");
+    if (foodGroup) foodGroup.hidden = foodItems.length === 0;
+    if (drinkGroup) drinkGroup.hidden = drinkItems.length === 0;
 
     // Tandai dot & tombol pilih cepat yang sedang aktif
     dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, i) => {
@@ -545,8 +554,8 @@ function initMenuStanPage() {
     STALLS.forEach((stall, stallIndex) => {
       const group1 = stall.group1Title || "Makanan";
       const group2 = stall.group2Title || "Minuman";
-      stall.makanan.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group1 }));
-      stall.minuman.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group2 }));
+      (stall.makanan || []).forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group1 }));
+      (stall.minuman || []).forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx: stallIndex, cat: group2 }));
     });
 
     function runSearch() {
