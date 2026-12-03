@@ -9,11 +9,11 @@
   --bg-card: #ffffff;
   --border-soft: #d6c1b8;
   --border-teal: #389281;
-  --primary: #2f7d6f;
+  --primary: #24685c;
   --primary-bright: #389281;
   --btn-bg: #48746b;
-  --btn-hover: #2f7d6f;
-  --footer-bg: #586e6a;
+  --btn-hover: #24685c;
+  --footer-bg: #4a5e5a;
   --heading-dark: #3f5551;
   --text-main: #1a2422;
   --text-muted: #3e524e;
@@ -739,22 +739,37 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 2px;
+  margin-top: 12px;
 }
 
 .carousel-dot {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carousel-dot::after {
+  content: "";
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  border: none;
-  background: #cbbab2;
-  cursor: pointer;
-  padding: 0;
+  background: #bda89e;
   transition: width 0.2s, background-color 0.2s;
 }
 
 .carousel-dot.active {
+  min-width: 32px;
+}
+
+.carousel-dot.active::after {
   width: 24px;
   background: var(--primary);
 }
@@ -891,6 +906,7 @@ img {
   border-color: var(--primary);
 }
 
+.kontak-info-head h2,
 .kontak-info-head h3 {
   font-family: "Poppins", sans-serif;
   font-size: 20px;
@@ -1647,7 +1663,7 @@ img {
 .footer-brand-desc {
   font-size: 14px;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.94);
   margin-bottom: 24px;
 }
 
@@ -1683,10 +1699,12 @@ img {
   min-width: 240px;
 }
 
-.footer-links-col h4 {
+.footer-links-col h4,
+.footer-links-col .footer-links-title {
   font-family: "Poppins", sans-serif;
   font-size: 20px;
   font-weight: 700;
+  color: #ffffff;
   margin-bottom: 14px;
 }
 
@@ -1699,7 +1717,7 @@ img {
 
 .footer-links-col a {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.95);
   transition: opacity 0.15s;
 }
 

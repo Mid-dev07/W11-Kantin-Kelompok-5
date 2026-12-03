@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CanteenQ - Kantin Politeknik Negeri Jember</title>
   <link rel="icon" type="image/webp" href="assets/logo-canteenq.webp" />
-  <meta name="description" content="CanteenQ â€” Informasi lengkap 12 stan, menu, harga, jam operasional, dan panduan transaksi Kantin Politeknik Negeri Jember." />
-  <meta property="og:title" content="CanteenQ â€” Kantin Politeknik Negeri Jember" />
+  <meta name="description" content="CanteenQ - Informasi lengkap 12 stan, menu, harga, jam operasional, dan panduan transaksi Kantin Politeknik Negeri Jember." />
+  <meta property="og:title" content="CanteenQ - Kantin Politeknik Negeri Jember" />
   <meta property="og:description" content="Kenali 12 stan kantin Polije, daftar menu & harga, panduan transaksi, dan lokasi." />
   <meta property="og:image" content="assets/hero-kantin.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" /></noscript>
+  <link rel="preload" as="image" href="assets/hero-kantin.webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -21,7 +23,7 @@
       <a href="index.html" class="brand-logo" aria-label="CanteenQ Home">
         <img src="assets/logo-canteenq.webp" alt="Logo CanteenQ" width="200" height="37" />
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">â˜°</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">&#9776;</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link active">Home</a></li>
         <li class="nav-dropdown" id="panduanDropdown">
@@ -44,7 +46,7 @@
   <main>
     <!-- Hero (Foto asli Kantin Polije + bottom fade menyatu ke #EAD9D2) -->
     <section class="hero-figma">
-      <img src="assets/hero-kantin.webp" alt="Kantin Politeknik Negeri Jember" class="hero-bg-img" />
+      <img src="assets/hero-kantin.webp" alt="Kantin Politeknik Negeri Jember" class="hero-bg-img" width="1440" height="811" fetchpriority="high" decoding="async" />
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container">
         <div class="hero-content">
@@ -71,7 +73,7 @@
           </div>
           <div class="video-slot suasana-slot" data-video-slot="suasana">
             <div class="suasana-banner">
-              <img src="assets/hero-kantin.webp" alt="Suasana Kantin Politeknik Negeri Jember" loading="lazy" />
+              <img src="assets/hero-kantin.webp" alt="Suasana Kantin Politeknik Negeri Jember" width="1440" height="811" loading="lazy" decoding="async" />
               <div class="suasana-banner-scrim" aria-hidden="true"></div>
               <div class="suasana-banner-content">
                 <span class="suasana-pill">KANTIN POLIJE</span>
@@ -130,7 +132,7 @@
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
               </button>
               <a href="menu-stan.html?stan=k1" class="stall-photo-link" id="homeCarouselLink">
-                <img src="assets/stan-k1-home.webp" alt="Foto Kantin 1" class="stall-photo-img" id="homeCarouselImg" />
+                <img src="assets/stan-k1-home.webp" alt="Foto Kantin 1" class="stall-photo-img" id="homeCarouselImg" width="708" height="944" loading="lazy" decoding="async" />
               </a>
               <button type="button" class="carousel-arrow circle-arrow next" id="homeCarouselNext" aria-label="Stan berikutnya">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -232,17 +234,17 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label class="form-label" for="h-nama">Nama *</label>
-                  <input class="form-input" id="h-nama" name="nama" type="text" placeholder="Masukkan nama Anda" required />
+                  <input class="form-input" id="h-nama" name="nama" type="text" placeholder="Masukkan nama Anda" required / autocomplete="name">
                   <span class="form-hint">Contoh : Abdul Hamid Maulana</span>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="h-email">Email *</label>
-                  <input class="form-input" id="h-email" name="email" type="email" placeholder="Masukkan alamat email" required />
+                  <input class="form-input" id="h-email" name="email" type="email" placeholder="Masukkan alamat email" required / autocomplete="email">
                   <span class="form-hint">Gunakan format nama@student.polije.ac.id(atau sejenisnya)</span>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="h-hp">No HP *</label>
-                  <input class="form-input" id="h-hp" name="hp" type="tel" placeholder="Masukkan nomor HP" required />
+                  <input class="form-input" id="h-hp" name="hp" type="tel" placeholder="Masukkan nomor HP" required / autocomplete="tel">
                   <span class="form-hint">Contoh : 087861****372</span>
                 </div>
                 <div class="form-group">
@@ -297,7 +299,7 @@
         </div>
 
         <div class="footer-links-col">
-          <h4>Halaman</h4>
+          <p class="footer-links-title">Halaman</p>
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="menu-stan.html?stan=k1">Menu &amp; Stan</a></li>
@@ -310,13 +312,13 @@
       </div>
 
       <div class="footer-bottom">
-        <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" />
-        <p class="footer-copy">Â© CanteenQ. Seluruh hak cipta dilindungi.</p>
+        <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" width="308" height="48" loading="lazy" decoding="async" />
+        <p class="footer-copy">&copy; CanteenQ. Seluruh hak cipta dilindungi.</p>
       </div>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

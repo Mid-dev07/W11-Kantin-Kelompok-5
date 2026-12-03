@@ -3,7 +3,8 @@ const VIDEO_CONFIG = {
   suasana: {
     src: "assets/videos/suasana-kantin.webm",
     poster: "assets/hero-kantin.webp",
-    title: "Video Suasana Kantin Politeknik Negeri Jember"
+    title: "Video Suasana Kantin Politeknik Negeri Jember",
+    autoplay: true
   },
   transaksi: {
     src: "",

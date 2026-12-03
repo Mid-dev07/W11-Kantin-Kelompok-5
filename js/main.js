@@ -93,23 +93,97 @@ function initVideoSlots() {
     video.className = "video-player-el";
     video.controls = true;
     video.playsInline = true;
-    video.preload = "metadata";
+    video.setAttribute("playsinline", "");
+    video.preload = "none";
     if (cfg.poster) video.poster = cfg.poster;
     video.setAttribute("aria-label", cfg.title || "Video CanteenQ");
 
-    const source = document.createElement("source");
-    source.src = src;
-    source.type = src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
-    video.appendChild(source);
+    const shouldAutoplay = Boolean(cfg.autoplay);
+    if (shouldAutoplay) {
+      video.muted = true;
+      video.defaultMuted = true;
+      video.setAttribute("muted", "");
+      video.loop = true;
+      video.setAttribute("loop", "");
+    }
 
-    // Jika file lokal belum diletakkan, kembalikan placeholder dengan aman
-    source.addEventListener("error", () => {
-      slot.innerHTML = fallbackHtml;
+    let sourceAttached = false;
+    let userPaused = false;
+    let programmaticPause = false;
+
+    const attachSource = () => {
+      if (sourceAttached) return;
+      sourceAttached = true;
+      const source = document.createElement("source");
+      source.src = src;
+      source.type = src.toLowerCase().endsWith(".webm") ? "video/webm" : "video/mp4";
+      source.addEventListener("error", () => {
+        slot.innerHTML = fallbackHtml;
+      });
+      video.appendChild(source);
+      video.load();
+    };
+
+    const tryAutoplay = () => {
+      if (!shouldAutoplay || userPaused) return;
+      attachSource();
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {
+          // Browser policy blocked autoplay; user can start via native controls
+        });
+      }
+    };
+
+    video.addEventListener("pause", () => {
+      if (programmaticPause) {
+        programmaticPause = false;
+        return;
+      }
+      if (!video.ended) {
+        userPaused = true;
+      }
+    });
+
+    video.addEventListener("play", () => {
+      userPaused = false;
     });
 
     wrap.appendChild(video);
     slot.innerHTML = "";
     slot.appendChild(wrap);
+
+    const startObserver = () => {
+      if (!("IntersectionObserver" in window)) {
+        attachSource();
+        tryAutoplay();
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              attachSource();
+              if (shouldAutoplay && !userPaused) {
+                tryAutoplay();
+              }
+            } else if (!video.paused) {
+              programmaticPause = true;
+              video.pause();
+            }
+          });
+        },
+        { rootMargin: "120px 0px", threshold: 0.2 }
+      );
+      io.observe(wrap);
+    };
+
+    // Tunda muat video hingga halaman utama (LCP) selesai dimuat
+    if (document.readyState === "complete") {
+      startObserver();
+    } else {
+      window.addEventListener("load", startObserver, { once: true });
+    }
   });
 }
 

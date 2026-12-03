@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menu &amp; Stan â€” CanteenQ</title>
+  <title>Menu &amp; Stan - CanteenQ</title>
   <link rel="icon" type="image/webp" href="assets/logo-canteenq.webp" />
   <meta name="description" content="Jelajahi pilihan menu, harga, dan jam operasional 12 stan Kantin Politeknik Negeri Jember." />
-  <meta property="og:title" content="Menu & Stan â€” CanteenQ" />
+  <meta property="og:title" content="Menu & Stan - CanteenQ" />
   <meta property="og:description" content="Daftar lengkap 12 stan Kantin Polije beserta menu dan harga." />
   <meta property="og:image" content="assets/stan-k1-home.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" /></noscript>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -20,7 +21,7 @@
       <a href="index.html" class="brand-logo" aria-label="CanteenQ Home">
         <img src="assets/logo-canteenq.webp" alt="Logo CanteenQ" width="200" height="37" />
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">â˜°</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">&#9776;</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-dropdown" id="panduanDropdown">
@@ -143,7 +144,7 @@
           </div>
         </div>
         <div class="footer-links-col">
-          <h4>Halaman</h4>
+          <p class="footer-links-title">Halaman</p>
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="menu-stan.html?stan=k1">Menu &amp; Stan</a></li>
@@ -155,13 +156,13 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" />
-        <p class="footer-copy">Â© CanteenQ. Seluruh hak cipta dilindungi.</p>
+        <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" width="308" height="48" loading="lazy" decoding="async" />
+        <p class="footer-copy">&copy; CanteenQ. Seluruh hak cipta dilindungi.</p>
       </div>
     </div>
   </footer>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
