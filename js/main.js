@@ -622,8 +622,39 @@ function initMenuStanPage() {
 }
 
 /* =====================================================================
-   6. VALIDASI FORM KONTAK & BANTUAN (index.html & kontak.html)
+   6. VALIDASI FORM KONTAK & PENGIRIMAN KE GMAIL (index.html & kontak.html)
    ===================================================================== */
+
+const CONTACT_RECIPIENT_EMAIL = "fdssas771@gmail.com";
+
+// Susun tautan Compose Gmail & mailto berdasarkan isi form yang sudah valid
+function buildContactEmailLinks(data) {
+  const emailSubject = `[CanteenQ] ${data.subject}`;
+  const emailBody = [
+    "Halo Tim CanteenQ,",
+    "",
+    `Nama   : ${data.nama}`,
+    `Email  : ${data.email}`,
+    `No HP  : ${data.hp}`,
+    `Topik  : ${data.subject}`,
+    "",
+    "Pesan / Keluhan:",
+    data.pesan
+  ].join("\n");
+
+  const gmailUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    `&to=${encodeURIComponent(CONTACT_RECIPIENT_EMAIL)}` +
+    `&su=${encodeURIComponent(emailSubject)}` +
+    `&body=${encodeURIComponent(emailBody)}`;
+
+  const mailtoUrl =
+    `mailto:${CONTACT_RECIPIENT_EMAIL}` +
+    `?subject=${encodeURIComponent(emailSubject)}` +
+    `&body=${encodeURIComponent(emailBody)}`;
+
+  return { gmailUrl, mailtoUrl };
+}
 
 // Fungsi murni untuk memeriksa 1 kolom form; mengembalikan "" jika valid
 function validateContactField(name, rawValue) {
@@ -763,8 +794,25 @@ function initContactForms() {
         return;
       }
 
-      successBanner.textContent =
-        "Pesan simulasi berhasil dikirim! Terima kasih telah menghubungi CanteenQ (halaman ini merupakan simulasi).";
+      // Ambil seluruh isi form sebelum di-reset
+      const formData = {
+        nama: form.elements.nama.value.trim(),
+        email: form.elements.email.value.trim(),
+        hp: form.elements.hp.value.trim(),
+        subject: form.elements.subject.value.trim(),
+        pesan: form.elements.pesan.value.trim()
+      };
+
+      const { gmailUrl, mailtoUrl } = buildContactEmailLinks(formData);
+
+      // Langsung buka tab Gmail Compose dengan tujuan, subjek, dan isi pesan terisi otomatis
+      window.open(gmailUrl, "_blank", "noopener,noreferrer");
+
+      successBanner.innerHTML =
+        `Draft email telah disiapkan ke <strong>${CONTACT_RECIPIENT_EMAIL}</strong>. ` +
+        `Jika Gmail tidak terbuka otomatis, ` +
+        `<a href="${gmailUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;font-weight:700;">buka Gmail di sini</a> ` +
+        `atau <a href="${mailtoUrl}" style="text-decoration:underline;font-weight:700;">buka aplikasi Email</a>.`;
       successBanner.classList.add("show");
       form.reset();
     });
