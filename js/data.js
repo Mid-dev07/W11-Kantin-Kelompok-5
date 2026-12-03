@@ -381,7 +381,7 @@ const STALLS = [
     slug: "k11",
     name: "Kantin 11",
     photo: "assets/stan-k11.webp",
-    photoPosition: "50% 50%",
+    photoPosition: "50% 70%",
     subtitle: "Jajanan ringan dan camilan",
     description: "Menjual camilan seperti cilor dan maklor aneka rasa, pentol tahu bakar, piscok aneka, tahu kocek, serta tela-tela aneka rasa. Sampaikan pilihan bumbu atau tingkat pedas langsung saat membeli.",
     hours: [
