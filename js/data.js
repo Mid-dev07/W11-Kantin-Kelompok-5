@@ -397,7 +397,6 @@ const STALLS = [
       { name: "Tahu Kocek", price: "Rp5.500", img: "assets/menu-kantin/Kantin 11/Makanan/tahukocek.webp" },
       { name: "Tela Tela Aneka Rasa", price: "Rp5.500", img: "assets/menu-kantin/Kantin 11/Makanan/telatela.webp" }
     ],
-    minuman: []
   },
   {
     slug: "dwp",
