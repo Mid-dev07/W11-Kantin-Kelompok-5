@@ -1,9 +1,13 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kontak &amp; Bantuan - CanteenQ</title>
+  <title>Kontak &amp; Bantuan â€” CanteenQ</title>
+  <link rel="icon" type="image/webp" href="assets/logo-canteenq.webp" />
+  <meta name="description" content="Kontak dan formulir pertanyaan Kantin Politeknik Negeri Jember â€” CanteenQ." />
+  <meta property="og:title" content="Kontak & Bantuan â€” CanteenQ" />
+  <meta property="og:image" content="assets/hero-kantin.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -15,7 +19,7 @@
       <a href="index.html" class="brand-logo" aria-label="CanteenQ Home">
         <img src="assets/logo-canteenq.webp" alt="Logo CanteenQ" width="200" height="37" />
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">â˜°</button>
       <ul class="nav-links" id="navLinks">
         <li><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-dropdown" id="panduanDropdown">
@@ -120,6 +124,78 @@
           </form>
         </div>
       </div>
+
+      <!-- Pertanyaan Umum (FAQ) -->
+      <section class="faq-section" aria-labelledby="faqHeading">
+        <div class="faq-header">
+          <h2 id="faqHeading" class="section-heading teal">Pertanyaan Umum (FAQ)</h2>
+          <p class="section-desc">
+            Temukan jawaban cepat untuk pertanyaan yang paling sering diajukan seputar Kantin Politeknik Negeri Jember.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary class="faq-question">
+              <span>Apakah bisa memesan makanan secara online melalui website CanteenQ?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Tidak. Website CanteenQ merupakan pusat informasi menu, harga, jam operasional, dan panduan 12 stan Kantin Polije. Pembelian serta pembayaran dilakukan langsung di masing-masing stan.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Jam berapa Kantin Politeknik Negeri Jember buka?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Kantin umumnya buka setiap Senin-Jumat mulai pagi hingga sore hari (sekitar 07.30-16.30 WIB, menyesuaikan ketersediaan tiap stan) dan tutup pada hari Sabtu, Minggu, serta hari libur nasional.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Metode pembayaran apa saja yang diterima di stan kantin?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Sebagian besar stan menerima pembayaran tunai dan QRIS. Pastikan untuk menanyakan ketersediaan metode pembayaran serta mengonfirmasi total belanja langsung kepada penjual.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Bagaimana cara mencari menu tertentu di antara 12 stan kantin?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Buka halaman <a href="menu-stan.html?stan=k1" class="faq-inline-link">Menu &amp; Stan</a> lalu ketik nama makanan atau minuman pada kolom pencarian (misalnya "soto", "bakso", atau "jus") untuk langsung melihat daftar stan yang menjualnya.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Di mana lokasi Kantin Politeknik Negeri Jember?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Kantin berlokasi di lingkungan kampus Politeknik Negeri Jember, Jl. Mastrip No.3/80, Lingkungan Panji, Tegalgede, Kec. Sumbersari, Kabupaten Jember. Anda juga dapat melihat peta interaktifnya di halaman <a href="tentang-kami.html" class="faq-inline-link">Tentang Kami</a>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span>Bagaimana cara menyampaikan saran atau ulasan untuk stan?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <p class="faq-answer">
+              Ikuti etika penyampaian ulasan pada halaman <a href="panduan-ulasan.html" class="faq-inline-link">Panduan Ulasan</a>, lalu sampaikan masukan Anda dengan bahasa yang sopan melalui kanal yang tersedia di stan atau formulir kontak di atas.
+            </p>
+          </details>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -134,10 +210,10 @@
             Seluruh informasi dalam konsep ini menggunakan data contoh.
           </p>
           <div class="footer-socials">
-            <a href="#" class="social-circle" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
-            <a href="#" class="social-circle" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-            <a href="#" class="social-circle" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
-            <a href="#" class="social-circle" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
+            <a href="https://www.instagram.com/politekniknegerijember/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Instagram Polije"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+            <a href="https://www.facebook.com/politekniknegerijember/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="Facebook Polije"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="https://www.youtube.com/@PoliteknikNegeriJember" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="YouTube Polije"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>
+            <a href="https://www.tiktok.com/@polije_official" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="TikTok Polije"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path></svg></a>
           </div>
         </div>
         <div class="footer-links-col">
@@ -154,7 +230,7 @@
       </div>
       <div class="footer-bottom">
         <img src="assets/logo-polije-footer.webp" alt="Logo Polije, BLU, dan Jurusan Teknologi Informasi" class="footer-inst-logo" />
-        <p class="footer-copy">© CanteenQ. Seluruh hak cipta dilindungi.</p>
+        <p class="footer-copy">Â© CanteenQ. Seluruh hak cipta dilindungi.</p>
       </div>
     </div>
   </footer>

@@ -1,7 +1,7 @@
 // Konfigurasi Video CanteenQ
 const VIDEO_CONFIG = {
   suasana: {
-    src: "",
+    src: "assets/videos/suasana-kantin.webm",
     poster: "assets/hero-kantin.webp",
     title: "Video Suasana Kantin Politeknik Negeri Jember"
   },
@@ -33,20 +33,20 @@ const STALLS = [
     ],
     note: "Pilihan makanan dan minuman Kantin 1 beserta harganya.",
     makanan: [
-      { name: "Nasi Lalapan Ayam Betutu Goreng Tempe Tahu", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_lalapan_ayam_betutu.jpg" },
+      { name: "Nasi Lalapan Ayam Betutu Goreng Tempe Tahu", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_lalapan_ayam_betutu.webp" },
       { name: "Nasi Lalapan Ikan Wader Tempe Tahu", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/lalapan_wader.webp" },
       { name: "Nasi Lalapan Lele Krispi Tanpa Tulang Tempe Geprek", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/lele_krispi.webp" },
       { name: "Nasi Rames / Campur Ayam & Telur Bali", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_rames_ayam_telur_bali.webp" },
       { name: "Nasi Rames / Campur Telur Bali", price: "Rp8.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_rames_telur_bali.webp" },
       { name: "Nasi Soto Babat", price: "Rp8.000", img: "assets/menu-kantin/Kantin 1/Makanan/soto_babat.webp" },
-      { name: "Nasi Uduk Ayam Suwir Kering Tempe", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_uduk_ayam_suwir.jpg" },
+      { name: "Nasi Uduk Ayam Suwir Kering Tempe", price: "Rp11.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_uduk_ayam_suwir.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 1/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 1/Makanan/mie_instan_kuah.webp" },
       { name: "Nasi Kotak Ayam Bakar", price: "Rp16.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_kotak_ayam.webp" },
-      { name: "Nasi Sterofoam (Ayam Goreng)", price: "Rp14.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_sterofoam_ayam_goreng.jpg" },
-      { name: "Ikan Wader", price: "Rp5.500", img: "assets/menu-kantin/Kantin 1/Makanan/ikan_wader.jpg" },
+      { name: "Nasi Sterofoam (Ayam Goreng)", price: "Rp14.000", img: "assets/menu-kantin/Kantin 1/Makanan/nasi_sterofoam_ayam_goreng.webp" },
+      { name: "Ikan Wader", price: "Rp5.500", img: "assets/menu-kantin/Kantin 1/Makanan/ikan_wader.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 1/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 1/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 1/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 1/Minuman/esteh.webp" },
@@ -73,16 +73,16 @@ const STALLS = [
     makanan: [
       { name: "Nasi Daun Jeruk Ayam Krispi", price: "Rp11.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_jeruk_ayam_krispi.webp" },
       { name: "Nasi Kuning Ayam Bali", price: "Rp11.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_kuning_ayam_krispi.webp" },
-      { name: "Nasi Kuning Telur Bali", price: "Rp9.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_kuning_telur_bali.jpg" },
+      { name: "Nasi Kuning Telur Bali", price: "Rp9.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_kuning_telur_bali.webp" },
       { name: "Nasi Rawon Sedang", price: "Rp9.000", img: "assets/menu-kantin/Kantin 2/Makanan/rawon.webp" },
-      { name: "Nasi Rawon Jumbo", price: "Rp11.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_rawon_jumbo.jpg" },
+      { name: "Nasi Rawon Jumbo", price: "Rp11.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_rawon_jumbo.webp" },
       { name: "Mie Ayam Solo", price: "Rp8.500", img: "assets/menu-kantin/Kantin 2/Makanan/mie_ayam_solo.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 2/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 2/Makanan/mie_instan_kuah.webp" },
       { name: "Nasi Kotak Nasi Kuning", price: "Rp16.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_kotak_kuning.webp" },
-      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_sterofoam.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 2/Makanan/nasi_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 2/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 2/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 2/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 2/Minuman/esteh.webp" },
@@ -107,21 +107,21 @@ const STALLS = [
     ],
     note: "Pilihan makanan dan minuman Kantin 3 beserta harganya.",
     makanan: [
-      { name: "Nasi Pecel Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_pecel_telur.jpg" },
+      { name: "Nasi Pecel Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_pecel_telur.webp" },
       { name: "Nasi Pecel Tongkol", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/pecel_tongkol.webp" },
       { name: "Nasi Sayur Lodeh Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/lodeh_telur.webp" },
-      { name: "Nasi Sayur Lodeh Tongkol Merah", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_lodeh_tongkol.jpg" },
+      { name: "Nasi Sayur Lodeh Tongkol Merah", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_lodeh_tongkol.webp" },
       { name: "Nasi Sayur Tumis Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_tumis_telur.webp" },
       { name: "Nasi Sayur Tumis Tongkol", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_tumis_tongkol.webp" },
-      { name: "Sayur Bening Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/sayur_bening_telur.jpg" },
-      { name: "Sayur Bening Tongkol", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/sayur_bening_tongkol.jpg" },
+      { name: "Sayur Bening Telur", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/sayur_bening_telur.webp" },
+      { name: "Sayur Bening Tongkol", price: "Rp9.000", img: "assets/menu-kantin/Kantin 3/Makanan/sayur_bening_tongkol.webp" },
       { name: "Soto Ayam", price: "Rp8.000", img: "assets/menu-kantin/Kantin 3/Makanan/soto ayam.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 3/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 3/Makanan/mie_instan_kuah.webp" },
       { name: "Nasi Kotak", price: "Rp14.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_kotak.webp" },
-      { name: "Nasi Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_sterofoam.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 3/Makanan/nasi_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 3/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 3/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 3/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 3/Minuman/esteh.webp" },
@@ -151,14 +151,14 @@ const STALLS = [
       { name: "Nasi Sosis Bakar", price: "Rp9.000", img: "assets/menu-kantin/Kantin 4/Makanan/nasi_sosis_bakar.webp" },
       { name: "Nasi Tahu Tek", price: "Rp10.000", img: "assets/menu-kantin/Kantin 4/Makanan/nasi_tahu_tek.webp" },
       { name: "Lontong Tahu Tek", price: "Rp10.000", img: "assets/menu-kantin/Kantin 4/Makanan/lontong_tahu_tek.webp" },
-      { name: "Sego Cokot", price: "Rp6.000", img: "assets/menu-kantin/Kantin 4/Makanan/sego_cokot.jpg" },
+      { name: "Sego Cokot", price: "Rp6.000", img: "assets/menu-kantin/Kantin 4/Makanan/sego_cokot.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 4/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 4/Makanan/mie_instan_kuah.webp" },
       { name: "Nasi Kotak", price: "Rp16.000", img: "assets/menu-kantin/Kantin 4/Makanan/nasi_kotak.webp" },
-      { name: "Tahu Tek Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 4/Makanan/tahu_tek_sterofoam.jpg" },
+      { name: "Tahu Tek Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 4/Makanan/tahu_tek_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 4/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 4/Makanan/telur_dadar_rebus.jpg" },
-      { name: "Kerupuk", price: "Rp500", img: "assets/menu-kantin/Kantin 4/Makanan/kerupuk.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 4/Makanan/telur_dadar_rebus.webp" },
+      { name: "Kerupuk", price: "Rp500", img: "assets/menu-kantin/Kantin 4/Makanan/kerupuk.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 4/Minuman/esteh.webp" },
@@ -183,17 +183,17 @@ const STALLS = [
     ],
     note: "Pilihan makanan dan minuman Kantin 5 beserta harganya.",
     makanan: [
-      { name: "Nasi Ayam Geprek Krispi", price: "Rp11.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_ayam_geprek_krispi.jpg" },
+      { name: "Nasi Ayam Geprek Krispi", price: "Rp11.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_ayam_geprek_krispi.webp" },
       { name: "Nasi Ayam Goreng Kremes", price: "Rp11.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_ayam_kremes.webp" },
       { name: "Nasi Lalapan Nugget", price: "Rp9.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_lalapan_nugget.webp" },
-      { name: "Nasi Lalapan Rempelo Ati", price: "Rp9.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_lalapan_rempelo_ati.jpg" },
+      { name: "Nasi Lalapan Rempelo Ati", price: "Rp9.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_lalapan_rempelo_ati.webp" },
       { name: "Cui Mie Ayam", price: "Rp8.000", img: "assets/menu-kantin/Kantin 5/Makanan/cui_mie_ayam.webp" },
       { name: "Cui Mie Pedas", price: "Rp8.000", img: "assets/menu-kantin/Kantin 5/Makanan/cui_mie_pedas.webp" },
       { name: "Nasi Kotak", price: "Rp16.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_kotak.webp" },
-      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_sterofoam.jpg" },
-      { name: "Nugget", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Makanan/nugget.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 5/Makanan/nasi_sterofoam.webp" },
+      { name: "Nugget", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Makanan/nugget.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 5/Minuman/esteh.webp" },
@@ -221,16 +221,16 @@ const STALLS = [
       { name: "Nasi Goreng", price: "Rp10.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_goreng.webp" },
       { name: "Nasi Goreng Sosis", price: "Rp11.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_goreng_sosis.webp" },
       { name: "Nasi Kare Ayam", price: "Rp10.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_kare_ayam.webp" },
-      { name: "Nasi Lalapan Ayam Laos", price: "Rp11.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_lalapan_ayam_laos.jpg" },
-      { name: "Bakmie Goreng", price: "Rp8.500", img: "assets/menu-kantin/Kantin 6/Makanan/bakmie_goreng.jpg" },
+      { name: "Nasi Lalapan Ayam Laos", price: "Rp11.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_lalapan_ayam_laos.webp" },
+      { name: "Bakmie Goreng", price: "Rp8.500", img: "assets/menu-kantin/Kantin 6/Makanan/bakmie_goreng.webp" },
       { name: "Bakmie Kuah", price: "Rp8.500", img: "assets/menu-kantin/Kantin 6/Makanan/bakmie_kuah.webp" },
-      { name: "Bihun Goreng", price: "Rp9.000", img: "assets/menu-kantin/Kantin 6/Makanan/bihun_goreng.jpg" },
+      { name: "Bihun Goreng", price: "Rp9.000", img: "assets/menu-kantin/Kantin 6/Makanan/bihun_goreng.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 6/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 6/Makanan/mie_instan_kuah.webp" },
       { name: "Nasi Kotak", price: "Rp16.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_kotak.webp" },
-      { name: "Nasi Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_sterofoam.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp11.000", img: "assets/menu-kantin/Kantin 6/Makanan/nasi_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 6/Makanan/nasi.webp" },
-      { name: "Telur", price: "Rp3.500", img: "assets/menu-kantin/Kantin 6/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur", price: "Rp3.500", img: "assets/menu-kantin/Kantin 6/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 6/Minuman/esteh.webp" },
@@ -256,17 +256,17 @@ const STALLS = [
     note: "Pilihan makanan dan minuman Kantin 7 beserta harganya.",
     makanan: [
       { name: "Nasi Ayam Goreng Kalasan Tahu Tempe", price: "Rp11.000", img: "assets/menu-kantin/Kantin 7/Makanan/ayam_kalasan.webp" },
-      { name: "Nasi Lalapan Ayam Bakar Tahu Tempe", price: "Rp11.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_lalapan_ayam_bakar.jpg" },
+      { name: "Nasi Lalapan Ayam Bakar Tahu Tempe", price: "Rp11.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_lalapan_ayam_bakar.webp" },
       { name: "Nasi Lalapan Jamur Krispi Tahu Tempe", price: "Rp8.000", img: "assets/menu-kantin/Kantin 7/Makanan/download.webp" },
-      { name: "Nasi Lalapan Pentol Bakar Tahu Tempe", price: "Rp8.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_lalapan_pentol_bakar.jpg" },
+      { name: "Nasi Lalapan Pentol Bakar Tahu Tempe", price: "Rp8.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_lalapan_pentol_bakar.webp" },
       { name: "Nasi Lalapan Rolade Ayam Tahu Tempe", price: "Rp9.000", img: "assets/menu-kantin/Kantin 7/Makanan/rolade_ayam.webp" },
       { name: "Nasi Soto Daging", price: "Rp9.000", img: "assets/menu-kantin/Kantin 7/Makanan/soto_daging.webp" },
       { name: "Bakso Campur", price: "Rp8.000", img: "assets/menu-kantin/Kantin 7/Makanan/bakso_campur.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 7/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 7/Makanan/mie_instan_kuah.webp" },
-      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_sterofoam.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 7/Makanan/nasi_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 7/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 7/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 7/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 7/Minuman/esteh.webp" },
@@ -316,18 +316,18 @@ const STALLS = [
     ],
     note: "Pilihan makanan dan minuman Kantin 9 beserta harganya.",
     makanan: [
-      { name: "Nasi Ayam Pedas", price: "Rp10.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_ayam_pedas.jpg" },
+      { name: "Nasi Ayam Pedas", price: "Rp10.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_ayam_pedas.webp" },
       { name: "Nasi Lalapan 4T", price: "Rp8.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_lalapan_4t.webp" },
-      { name: "Nasi Sop Kikil", price: "Rp11.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_sop_kikil.jpg" },
+      { name: "Nasi Sop Kikil", price: "Rp11.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_sop_kikil.webp" },
       { name: "Gado-Gado", price: "Rp10.000", img: "assets/menu-kantin/Kantin 9/Makanan/gado_gado.webp" },
       { name: "Mie Instan Goreng", price: "Rp5.500", img: "assets/menu-kantin/Kantin 9/Makanan/mie_instan_goreng.webp" },
       { name: "Mie Instan Kuah", price: "Rp5.500", img: "assets/menu-kantin/Kantin 9/Makanan/mie_instan_kuah.webp" },
       { name: "Cilok Campur", price: "Rp5.500", img: "assets/menu-kantin/Kantin 9/Makanan/cilok_campur.webp" },
-      { name: "Tahu Walik", price: "Rp5.500", img: "assets/menu-kantin/Kantin 9/Makanan/tahu_walik.jpg" },
+      { name: "Tahu Walik", price: "Rp5.500", img: "assets/menu-kantin/Kantin 9/Makanan/tahu_walik.webp" },
       { name: "Nasi Kotak", price: "Rp16.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_kotak.webp" },
-      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_sterofoam.jpg" },
+      { name: "Nasi Sterofoam", price: "Rp13.000", img: "assets/menu-kantin/Kantin 9/Makanan/nasi_sterofoam.webp" },
       { name: "Nasi", price: "Rp3.500", img: "assets/menu-kantin/Kantin 9/Makanan/nasi.webp" },
-      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 9/Makanan/telur_dadar_rebus.jpg" }
+      { name: "Telur Dadar / Rebus", price: "Rp3.500", img: "assets/menu-kantin/Kantin 9/Makanan/telur_dadar_rebus.webp" }
     ],
     minuman: [
       { name: "Es Teh", price: "Rp3.500", img: "assets/menu-kantin/Kantin 9/Minuman/esteh.webp" },
@@ -360,7 +360,7 @@ const STALLS = [
       { name: "Corndog Mozzarella", price: "Rp8.500", img: "assets/menu-kantin/Kantin 10/Makanan/corndog.webp" },
       { name: "Sempol", price: "Rp5.500", img: "assets/menu-kantin/Kantin 10/Makanan/download.webp" },
       { name: "Tahu Gejrot", price: "Rp5.500", img: "assets/menu-kantin/Kantin 10/Makanan/tahu_gejrot.webp" },
-      { name: "Tahu Kress Aneka Rasa", price: "Rp5.500", img: "assets/menu-kantin/Kantin 10/Makanan/tahu_kress.jpg" }
+      { name: "Tahu Kress Aneka Rasa", price: "Rp5.500", img: "assets/menu-kantin/Kantin 10/Makanan/tahu_kress.webp" }
     ],
     minuman: []
   },
@@ -403,11 +403,11 @@ const STALLS = [
     ],
     minuman: [
       { name: "Jus Alpukat", price: "Rp7.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_alpukat.webp" },
-      { name: "Jus Buah Naga", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_buah_naga.jpg" },
-      { name: "Jus Jambu", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_jambu.jpg" },
+      { name: "Jus Buah Naga", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_buah_naga.webp" },
+      { name: "Jus Jambu", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_jambu.webp" },
       { name: "Jus Jeruk", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_jeruk.webp" },
-      { name: "Jus Mangga", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_mangga.jpg" },
-      { name: "Jus Melon", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_melon.jpg" },
+      { name: "Jus Mangga", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_mangga.webp" },
+      { name: "Jus Melon", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_melon.webp" },
       { name: "Jus Nanas", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_nanas.webp" },
       { name: "Jus Semangka", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_semangka.webp" },
       { name: "Jus Sirsak", price: "Rp5.500", img: "assets/menu-kantin/Kantin DWP/Minuman/jus_sirsak.webp" },

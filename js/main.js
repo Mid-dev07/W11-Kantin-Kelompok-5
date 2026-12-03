@@ -1,4 +1,4 @@
-// CanteenQ — Interaksi 1:1 Sesuai Prototype Figma (Desktop & Mobile-First)
+﻿// CanteenQ - Interaksi 1:1 Sesuai Prototype Figma (Desktop & Mobile-First)
 
 document.addEventListener("DOMContentLoaded", () => {
   initNavbar();
@@ -142,11 +142,17 @@ function initHomeCarousel() {
   const prevBtn = document.getElementById("homeCarouselPrev");
   const nextBtn = document.getElementById("homeCarouselNext");
   const dotsWrap = document.getElementById("homeCarouselDots");
+  const stallListWrap = document.getElementById("homeStallList");
+  const stallTitleEl = document.getElementById("homeStallTitle");
+  const stallSubEl = document.getElementById("homeStallSub");
+  const stallChipsEl = document.getElementById("homeStallChips");
+  const stallCtaEl = document.getElementById("homeStallCta");
   const stageBox = photoImg.closest(".stall-photo-box");
 
   let currentIndex = 0;
 
   dotsWrap.innerHTML = "";
+  if (stallListWrap) stallListWrap.innerHTML = "";
   STALLS.forEach((stall, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -158,19 +164,50 @@ function initHomeCarousel() {
       resetTimer();
     });
     dotsWrap.appendChild(dot);
+
+    if (stallListWrap) {
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "stan-sidebar-item";
+      item.innerHTML = `
+        <span class="stan-sidebar-num">${idx < 11 ? idx + 1 : "DWP"}</span>
+        <span class="stan-sidebar-name">${stall.name}</span>
+      `;
+      item.addEventListener("click", () => {
+        currentIndex = idx;
+        renderSlide();
+        resetTimer();
+      });
+      stallListWrap.appendChild(item);
+    }
   });
 
   function renderSlide() {
     const stall = STALLS[currentIndex];
+    const targetHref = `menu-stan.html?stan=${stall.slug}`;
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
-    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
-    slideLink.href = `menu-stan.html?stan=${stall.slug}`;
+    slideLink.href = targetHref;
+
+    if (stallTitleEl) stallTitleEl.textContent = stall.name;
+    if (stallSubEl) stallSubEl.textContent = stall.subtitle;
+    if (stallCtaEl) stallCtaEl.href = targetHref;
+    if (stallChipsEl) {
+      stallChipsEl.innerHTML = stall.makanan
+        .slice(0, 3)
+        .map((m) => `<span class="stan-menu-chip">${m.name} · <strong>${m.price}</strong></span>`)
+        .join("");
+    }
 
     dotsWrap.querySelectorAll(".carousel-dot").forEach((d, idx) => {
       d.classList.toggle("active", idx === currentIndex);
     });
+    if (stallListWrap) {
+      stallListWrap.querySelectorAll(".stan-sidebar-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === currentIndex);
+      });
+    }
   }
 
   function goPrev() {
@@ -238,8 +275,15 @@ function initMenuStanPage() {
   const drinkGrid = document.getElementById("minumanGrid");
   const foodLabel = document.getElementById("makananGroupTitle");
   const drinkLabel = document.getElementById("minumanGroupTitle");
+  const quickPillsWrap = document.getElementById("stallQuickPills");
+  const searchInput = document.getElementById("menuSearchInput");
+  const searchClear = document.getElementById("menuSearchClear");
+  const searchBox = document.getElementById("searchResultsBox");
+  const searchTitle = document.getElementById("searchResultsTitle");
+  const searchGrid = document.getElementById("searchResultsGrid");
 
   dotsWrap.innerHTML = "";
+  if (quickPillsWrap) quickPillsWrap.innerHTML = "";
   STALLS.forEach((stall, idx) => {
     const dot = document.createElement("button");
     dot.type = "button";
@@ -247,7 +291,67 @@ function initMenuStanPage() {
     dot.setAttribute("aria-label", `Lihat ${stall.name}`);
     dot.addEventListener("click", () => renderStall(idx));
     dotsWrap.appendChild(dot);
+
+    if (quickPillsWrap) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "stall-quick-pill";
+      pill.textContent = stall.name;
+      pill.addEventListener("click", () => renderStall(idx));
+      quickPillsWrap.appendChild(pill);
+    }
   });
+
+  function getMenuDescription(item, category) {
+    if (item.desc) return item.desc;
+    const n = item.name.toLowerCase();
+    if (n.includes("lalapan")) return "Nasi hangat, lauk goreng gurih, lalapan segar & sambal.";
+    if (n.includes("soto")) return "Kuah soto hangat kaya rempah disajikan dengan nasi.";
+    if (n.includes("rawon")) return "Kuah kluwek gurih khas Jawa Timur dengan potongan daging.";
+    if (n.includes("bakso")) return "Bakso daging kenyal dengan kuah kaldu gurih hangat.";
+    if (n.includes("cui mie") || n.includes("mie ayam") || n.includes("bakmie")) return "Mie lembut dengan topping ayam gurih dan pelengkap.";
+    if (n.includes("mie instan")) return "Mie instan hangat dimasak sesuai selera, cocok untuk jeda kuliah.";
+    if (n.includes("nasi goreng")) return "Nasi goreng bumbu gurih dimasak segar saat dipesan.";
+    if (n.includes("bihun")) return "Bihun goreng lembut dengan bumbu gurih dan sayuran.";
+    if (n.includes("nasi kuning")) return "Nasi kuning harum rempah lengkap dengan lauk pilihan.";
+    if (n.includes("nasi uduk")) return "Nasi uduk gurih santan dengan lauk ayam suwir & kering tempe.";
+    if (n.includes("nasi daun jeruk")) return "Nasi wangi daun jeruk dipadukan ayam krispi renyah.";
+    if (n.includes("nasi rames")) return "Nasi rames rumahan lengkap dengan lauk dan sambal.";
+    if (n.includes("nasi kotak")) return "Paket nasi kotak praktis dengan lauk lengkap untuk makan siang.";
+    if (n.includes("nasi sterofoam")) return "Porsi praktis siap bawa dengan lauk pilihan.";
+    if (n.includes("pecel")) return "Sayuran rebus segar disiram bumbu kacang gurih pedas.";
+    if (n.includes("lodeh") || n.includes("sayur")) return "Masakan sayur rumahan hangat dengan lauk pilihan.";
+    if (n.includes("kare")) return "Kuah kare ayam gurih berbumbu rempah hangat.";
+    if (n.includes("empal")) return "Empal daging empuk bumbu manis gurih khas rumahan.";
+    if (n.includes("ayam geprek") || n.includes("ayam kremes") || n.includes("ayam pandan") || n.includes("ayam pedas")) return "Ayam goreng berbumbu gurih disajikan dengan nasi hangat.";
+    if (n.includes("tahu tek")) return "Tahu goreng, lontong/nasi, tauge & siraman bumbu petis.";
+    if (n.includes("tahu gejrot")) return "Tahu goreng renyah disiram kuah bawang pedas manis.";
+    if (n.includes("tahu kocek") || n.includes("tahu walik") || n.includes("tahu kress")) return "Camilan tahu goreng renyah gurih disajikan hangat.";
+    if (n.includes("sosis")) return "Aneka sosis & bakaran gurih dengan saus pilihan.";
+    if (n.includes("corndog")) return "Corndog renyah dengan isian keju mozzarella lumer.";
+    if (n.includes("chikuro")) return "Camilan gurih renyah cocok untuk teman santai.";
+    if (n.includes("sempol") || n.includes("cilok") || n.includes("cilor") || n.includes("maklor") || n.includes("pentol")) return "Jajanan kampus gurih hangat dengan pilihan bumbu & saus.";
+    if (n.includes("tela")) return "Singkong goreng renyah dengan taburan aneka rasa.";
+    if (n.includes("piscok")) return "Pisang cokelat lumer dibalut kulit renyah manis.";
+    if (n.includes("gado")) return "Sayuran segar, tahu, tempe & siraman bumbu kacang.";
+    if (n.includes("sop kikil")) return "Kuah sop hangat segar dengan potongan kikil empuk.";
+    if (n.includes("sego cokot")) return "Nasi kepal isi lauk praktis, pas untuk sarapan cepat.";
+    if (n.includes("omlet") || n.includes("telur")) return "Olahan telur hangat bergizi untuk lauk pendamping.";
+    if (n.includes("wader")) return "Ikan wader goreng renyah gurih cocok untuk lauk.";
+    if (n.includes("nugget")) return "Nugget goreng renyah disajikan hangat dengan saus.";
+    if (n.includes("kerupuk")) return "Kerupuk renyah pelengkap makan siang.";
+    if (n.includes("buah potong")) return "Potongan buah segar siap santap yang menyegarkan.";
+    if (n.includes("jus")) return "Jus buah segar diblender dingin saat dipesan.";
+    if (n.includes("matcha") || n.includes("chocolate") || n.includes("kopi susu")) return "Minuman dingin kekinian creamy dan menyegarkan.";
+    if (n.includes("es teh") || n.includes("teh hangat")) return "Seduhan teh wangi pilihan, segar dinikmati kapan saja.";
+    if (n.includes("es jeruk") || n.includes("jeruk hangat")) return "Perasan jeruk asli kaya vitamin C, segar alami.";
+    if (n.includes("kopi") || n.includes("good day")) return "Kopi nikmat untuk menemani aktivitas kuliah.";
+    if (n.includes("wedang jahe")) return "Minuman jahe hangat tradisional yang melegakan.";
+    if (n === "nasi") return "Nasi putih pulen hangat sebagai tambahan porsi.";
+    return category.toLowerCase().includes("minum")
+      ? "Minuman segar disajikan langsung di stan."
+      : "Hidangan lezat disajikan hangat langsung di stan.";
+  }
 
   function renderCards(items, stallName, category) {
     return items
@@ -257,7 +361,7 @@ function initMenuStanPage() {
           <img src="${m.img}" alt="${m.name}" class="menu-photo-thumb" loading="lazy" />
           <div class="menu-photo-body">
             <h4>${m.name}</h4>
-            <p class="menu-photo-meta">${stallName} · ${category}</p>
+            <p class="menu-photo-meta">${getMenuDescription(m, category)}</p>
             <p class="menu-photo-price">${m.price}</p>
           </div>
         </article>
@@ -269,38 +373,105 @@ function initMenuStanPage() {
   function renderStall(idx) {
     currentIndex = idx;
     const stall = STALLS[idx];
-    document.title = `Menu ${stall.name} - CanteenQ`;
+    document.title = `${stall.name} - Menu & Stan - CanteenQ`;
     window.history.replaceState({}, "", `${window.location.pathname}?stan=${stall.slug}`);
 
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
-    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
     subEl.textContent = stall.subtitle;
     descEl.textContent = stall.description;
     noteEl.textContent = stall.note;
 
     hoursEl.innerHTML = stall.hours
-      .map((h) => `<li class="hours-row"><span>${h.day}</span><span>${h.time}</span></li>`)
+      .map((h) => {
+        const isClosed = /tutup/i.test(h.time);
+        const badgeCls = isClosed ? "hours-time-badge closed" : "hours-time-badge open";
+        const label = isClosed ? h.time : `${h.time} WIB`;
+        return `<li class="hours-row"><span class="hours-day">${h.day}</span><span class="${badgeCls}">${label}</span></li>`;
+      })
       .join("");
 
-    const foodGroup = foodGrid.closest(".menu-group");
-    const drinkGroup = drinkGrid.closest(".menu-group");
-    const makananList = Array.isArray(stall.makanan) ? stall.makanan : [];
-    const minumanList = Array.isArray(stall.minuman) ? stall.minuman : [];
+    const g1 = stall.group1Title || "Makanan";
+    const g2 = stall.group2Title || "Minuman";
+    foodLabel.textContent = g1;
+    drinkLabel.textContent = g2;
 
-    foodLabel.textContent = "Makanan";
-    drinkLabel.textContent = "Minuman";
-
-    if (foodGroup) foodGroup.style.display = makananList.length ? "" : "none";
-    if (drinkGroup) drinkGroup.style.display = minumanList.length ? "" : "none";
-
-    foodGrid.innerHTML = renderCards(makananList, stall.name, "Makanan");
-    drinkGrid.innerHTML = renderCards(minumanList, stall.name, "Minuman");
+    foodGrid.innerHTML = renderCards(stall.makanan, stall.name, g1);
+    drinkGrid.innerHTML = renderCards(stall.minuman, stall.name, g2);
 
     dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => {
       d.classList.toggle("active", i === idx);
     });
+    if (quickPillsWrap) {
+      quickPillsWrap.querySelectorAll(".stall-quick-pill").forEach((p, i) => {
+        p.classList.toggle("active", i === idx);
+      });
+    }
+  }
+
+  // Pencarian menu lintas 12 stan
+  if (searchInput && searchBox && searchGrid && searchTitle) {
+    const allItems = [];
+    STALLS.forEach((stall, stallIdx) => {
+      const g1 = stall.group1Title || "Makanan";
+      const g2 = stall.group2Title || "Minuman";
+      stall.makanan.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx, cat: g1 }));
+      stall.minuman.forEach((m) => allItems.push({ ...m, stallName: stall.name, stallIdx, cat: g2 }));
+    });
+
+    function runSearch() {
+      const q = searchInput.value.trim().toLowerCase();
+      if (searchClear) searchClear.hidden = q.length === 0;
+      if (!q) {
+        searchBox.hidden = true;
+        return;
+      }
+      const hits = allItems.filter(
+        (item) => item.name.toLowerCase().includes(q) || item.stallName.toLowerCase().includes(q)
+      );
+      searchBox.hidden = false;
+      searchTitle.textContent =
+        hits.length > 0
+          ? `Ditemukan ${hits.length} menu untuk "${searchInput.value.trim()}"`
+          : `Menu "${searchInput.value.trim()}" tidak ditemukan di 12 stan.`;
+
+      searchGrid.innerHTML = hits
+        .slice(0, 15)
+        .map(
+          (m) => `
+          <button type="button" class="menu-photo-card menu-search-card" data-stall-idx="${m.stallIdx}">
+            <img src="${m.img}" alt="${m.name}" class="menu-photo-thumb" loading="lazy" />
+            <div class="menu-photo-body">
+              <h4>${m.name}</h4>
+              <p class="menu-photo-meta">${m.stallName} · ${m.cat}</p>
+              <p class="menu-photo-price">${m.price}</p>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+
+      searchGrid.querySelectorAll("[data-stall-idx]").forEach((card) => {
+        card.addEventListener("click", () => {
+          const targetIdx = Number(card.getAttribute("data-stall-idx"));
+          renderStall(targetIdx);
+          searchInput.value = "";
+          if (searchClear) searchClear.hidden = true;
+          searchBox.hidden = true;
+          photoImg.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    searchInput.addEventListener("input", runSearch);
+    if (searchClear) {
+      searchClear.addEventListener("click", () => {
+        searchInput.value = "";
+        runSearch();
+        searchInput.focus();
+      });
+    }
   }
 
   const goPrev = () => renderStall((currentIndex - 1 + STALLS.length) % STALLS.length);
