@@ -300,6 +300,7 @@ function initHomeCarousel() {
 
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
+    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
     slideLink.href = targetHref;
     if (stallCtaEl) stallCtaEl.href = targetHref;
@@ -503,6 +504,7 @@ function initMenuStanPage() {
 
     photoImg.src = stall.photo;
     photoImg.alt = `Foto ${stall.name}`;
+    photoImg.style.objectPosition = stall.photoPosition || "50% 50%";
     badgeEl.textContent = stall.name;
     subEl.textContent = stall.subtitle;
     descEl.textContent = stall.description;
